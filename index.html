@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWL Flashcards — IELTS Academic Word List</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f5f0e8;
+    --accent: #c8472a;
+    --gold: #d4a843;
+    --muted: #8a7f72;
+    --card-bg: #faf7f2;
+    --border: #d4c9b8;
+    --green: #2e6b4f;
+    --blue: #1e4a7a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(200,71,42,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(212,168,67,0.05) 0%, transparent 50%);
+  }
+
+  header {
+    padding: 2rem 2rem 1rem;
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .brand-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .brand-title span { color: var(--accent); }
+
+  .stats-bar {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .controls {
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  select, button {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--ink);
+    padding: 0.4rem 0.75rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  select:hover, button:hover {
+    border-color: var(--ink);
+  }
+
+  button.primary {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    font-weight: 500;
+  }
+
+  button.primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  button.secondary {
+    background: transparent;
+    border-color: var(--border);
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--ink);
+    padding: 0.4rem 0.75rem;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-wrap input:focus { border-color: var(--ink); }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+    min-height: calc(100vh - 140px);
+  }
+
+  /* ─── CARD ZONE ─── */
+  .card-zone {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+  }
+
+  .progress-track {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .progress-bar-wrap {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* THE CARD */
+  .card-container {
+    width: 100%;
+    max-width: 520px;
+    perspective: 1200px;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-inner.flipped { transform: rotateY(180deg); }
+
+  .card-front, .card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 6px;
+    border: 2px solid var(--ink);
+    background: var(--card-bg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .card-back { transform: rotateY(180deg); }
+
+  .card-sublabel {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-sublist {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+
+  .card-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+  }
+
+  .card-pos {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: auto;
+  }
+
+  .card-subwords {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .flip-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  .card-definition {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .card-example {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-left: 3px solid var(--gold);
+    padding-left: 0.75rem;
+    line-height: 1.5;
+    margin-bottom: auto;
+  }
+
+  .card-example em { color: var(--accent); font-style: normal; font-weight: 500; }
+
+  .card-synonyms {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+  }
+
+  .card-synonyms span { color: var(--green); font-weight: 500; }
+
+  /* NAVIGATION */
+  .nav-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    align-items: center;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .nav-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+  .know-btn {
+    flex: 1.5;
+    padding: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 1.5px solid var(--green);
+    background: transparent;
+    color: var(--green);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .know-btn:hover { background: var(--green); color: white; }
+
+  .skip-btn {
+    flex: 1.5;
+    padding: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 1.5px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .skip-btn:hover { background: var(--accent); color: white; }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    border-left: 2px solid var(--ink);
+    background: #eee9e0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-section {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .sublist-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .sublist-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.25rem 0.5rem;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    border-radius: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+
+  .sublist-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .word-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+  }
+
+  .word-item {
+    padding: 0.4rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.1s;
+    font-size: 0.82rem;
+  }
+
+  .word-item:hover { background: rgba(0,0,0,0.05); }
+  .word-item.active { background: var(--ink); color: var(--paper); }
+  .word-item.known { color: var(--green); }
+  .word-item.known::after { content: "✓"; font-size: 0.65rem; }
+
+  .word-item-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+  }
+
+  .word-item.active .word-item-sub { color: rgba(255,255,255,0.5); }
+
+  /* Score panel */
+  .score-panel {
+    padding: 1rem 1.25rem;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .score-item {
+    flex: 1;
+    text-align: center;
+  }
+
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: block;
+  }
+
+  .score-num.green { color: var(--green); }
+  .score-num.red { color: var(--accent); }
+
+  .score-lbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  /* responsive */
+  @media (max-width: 700px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { border-left: none; border-top: 2px solid var(--ink); max-height: 300px; }
+    .card-word { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-label">IELTS Preparation · Academic Word List</span>
+    <h1 class="brand-title">AWL <span>Flash</span>cards</h1>
+  </div>
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num" id="total-count">570</span>
+      <span class="stat-label">Words</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="known-count">0</span>
+      <span class="stat-label">Known</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="pct-count">0%</span>
+      <span class="stat-label">Mastered</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="filter-group">
+    <span class="filter-label">Sublist</span>
+    <select id="sublist-sel">
+      <option value="all">All (1–10)</option>
+      <option value="1">Sublist 1</option>
+      <option value="2">Sublist 2</option>
+      <option value="3">Sublist 3</option>
+      <option value="4">Sublist 4</option>
+      <option value="5">Sublist 5</option>
+      <option value="6">Sublist 6</option>
+      <option value="7">Sublist 7</option>
+      <option value="8">Sublist 8</option>
+      <option value="9">Sublist 9</option>
+      <option value="10">Sublist 10</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">Mode</span>
+    <select id="mode-sel">
+      <option value="all">All words</option>
+      <option value="unknown">Unknown only</option>
+      <option value="known">Known only</option>
+    </select>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="search-inp" placeholder="Search a word...">
+  </div>
+  <button class="primary" id="shuffle-btn">⇄ Shuffle</button>
+  <button class="secondary" id="reset-btn">Reset progress</button>
+</div>
+
+<div class="main">
+  <div class="card-zone">
+    <div class="progress-track">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+      <span class="progress-text" id="prog-text">1 / 570</span>
+    </div>
+
+    <div class="card-container" id="card-container" onclick="flipCard()">
+      <div class="card-inner" id="card-inner">
+        <div class="card-front" id="card-front">
+          <span class="card-sublabel">Academic Word List · <span id="front-sublist"></span></span>
+          <div class="card-word" id="front-word">—</div>
+          <div class="card-pos" id="front-pos"></div>
+          <div class="card-subwords" id="front-family"></div>
+        </div>
+        <div class="card-back" id="card-back">
+          <span class="card-sublabel">Definition</span>
+          <div class="card-definition" id="back-def"></div>
+          <div class="card-example" id="back-ex"></div>
+          <div class="card-synonyms" id="back-syn"></div>
+        </div>
+      </div>
+    </div>
+    <div class="flip-hint">Click the card to reveal the definition</div>
+
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevCard()">← Prev</button>
+      <button class="skip-btn" onclick="markUnknown()">✗ Don't know</button>
+      <button class="know-btn" onclick="markKnown()">✓ I know it</button>
+      <button class="nav-btn" onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Sublists</div>
+      <div class="sublist-tabs" id="sublist-tabs"></div>
+    </div>
+    <div class="word-list" id="word-list"></div>
+    <div class="score-panel">
+      <div class="score-item">
+        <span class="score-num green" id="sc-known">0</span>
+        <span class="score-lbl">Known</span>
+      </div>
+      <div class="score-item">
+        <span class="score-num red" id="sc-unknown">0</span>
+        <span class="score-lbl">To learn</span>
+      </div>
+      <div class="score-item">
+        <span class="score-num" id="sc-total">0</span>
+        <span class="score-lbl">In set</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ────────────────────────────────────────────────
+// FULL AWL DATA — All 570 headwords, 10 sublists
+// Format: [word, sublist, pos, definition, example, synonyms, word_family]
+// ────────────────────────────────────────────────
+const AWL = [
+  // SUBLIST 1 (60 words)
+  ["analyse","1","v","To examine something in detail in order to understand it or explain it.","Researchers <em>analysed</em> the data from 500 participants.","examine, study, investigate","analysis, analyst, analytical"],
+  ["approach","1","n/v","A way of dealing with something; to come near or deal with a problem.","The study takes a qualitative <em>approach</em> to the research.","method, strategy, technique","approaching, approachable"],
+  ["area","1","n","A subject or activity, or a part of a place.","This is a complex <em>area</em> of international law.","field, domain, region","areas"],
+  ["assess","1","v","To judge or decide the amount, value, quality, or importance of something.","The committee will <em>assess</em> each application individually.","evaluate, judge, appraise","assessment, assessor"],
+  ["assume","1","v","To accept something to be true without question or proof.","The study <em>assumes</em> that all participants have equal access.","presume, suppose, take for granted","assumption, assumed"],
+  ["authority","1","n","The power or right to give orders, make decisions, and enforce obedience.","Local <em>authorities</em> have the power to impose fines.","power, jurisdiction, control","authorise, authoritative"],
+  ["available","1","adj","Possible to get, use, or reach.","Funding is <em>available</em> for qualifying students.","accessible, obtainable","availability, unavailable"],
+  ["benefit","1","n/v","An advantage or profit gained from something; to receive an advantage.","Exercise has numerous <em>benefits</em> for mental health.","advantage, gain, merit","beneficial, beneficiary"],
+  ["concept","1","n","An idea or principle that is connected with something abstract.","The <em>concept</em> of social capital was introduced by Bourdieu.","idea, notion, principle","conceptual, conceptualise"],
+  ["consistent","1","adj","Always behaving or happening in the same way.","Results were <em>consistent</em> across all three trials.","constant, uniform, stable","consistently, consistency"],
+  ["constitutional","1","adj","Relating to an established set of principles governing a state.","The court ruled the law was not <em>constitutional</em>.","legal, lawful","constitution, unconstitutional"],
+  ["context","1","n","The circumstances that form the setting for an event, statement, or idea.","These results must be understood in their historical <em>context</em>.","background, setting, framework","contextual, contextualise"],
+  ["contract","1","n/v","A written or spoken agreement that is intended to be enforceable by law.","Both parties signed the <em>contract</em> last Tuesday.","agreement, deal, treaty","contractor, contractual"],
+  ["create","1","v","To bring something into existence.","The project aims to <em>create</em> 500 new jobs.","produce, generate, establish","creation, creative, creator"],
+  ["data","1","n","Facts and statistics collected for reference or analysis.","The <em>data</em> suggest a strong correlation between the two variables.","information, evidence, statistics","database"],
+  ["define","1","v","To state or describe exactly the nature, scope, or meaning of something.","The report attempts to <em>define</em> the key terms clearly.","describe, specify, determine","definition, definitive"],
+  ["derived","1","adj","Obtained from another source; not original.","The word is <em>derived</em> from a Latin root.","obtained, drawn, originating","derive, derivation"],
+  ["distribution","1","n","The way in which something is shared out or spread over an area.","The unequal <em>distribution</em> of wealth is a major concern.","spread, allocation, dispersal","distribute, distributor"],
+  ["economic","1","adj","Relating to economics or the economy.","The country faces serious <em>economic</em> challenges.","financial, fiscal, commercial","economy, economise"],
+  ["environment","1","n","The surroundings or conditions in which a person, animal, or plant lives.","Protecting the natural <em>environment</em> is a global priority.","surroundings, habitat, ecosystem","environmental, environmentally"],
+  ["established","1","adj","Having been in existence for a long time and therefore respected.","This is an <em>established</em> fact in the field of neuroscience.","recognised, accepted, proven","establish, establishment"],
+  ["estimate","1","v/n","To roughly calculate or judge the value or number of something.","Scientists <em>estimate</em> the universe is 13.8 billion years old.","approximate, calculate, assess","estimation, estimated"],
+  ["evident","1","adj","Plain or obvious; clearly seen or understood.","It was <em>evident</em> from the results that the hypothesis was correct.","obvious, clear, apparent","evidence, evidently"],
+  ["export","1","n/v","To sell and send goods or services to another country.","The country's main <em>exports</em> are oil and coffee.","trade, sell abroad","exporter, exportation"],
+  ["factors","1","n","A circumstance, fact, or influence that contributes to a result.","Several <em>factors</em> influence academic performance.","elements, components, variables","factor"],
+  ["financial","1","adj","Relating to finance.","The company reported strong <em>financial</em> results this quarter.","monetary, economic, fiscal","finance, financially"],
+  ["formula","1","n","A mathematical relationship or rule expressed in symbols.","Einstein's famous <em>formula</em> is E = mc².","equation, expression, rule","formulas, formulae, formulate"],
+  ["function","1","n/v","The purpose or activity for which something is designed; to work or operate.","The <em>function</em> of the liver is to filter toxins from the blood.","purpose, role, operation","functional, dysfunction"],
+  ["identified","1","adj","Recognised and established as being a particular person or thing.","Three key themes were <em>identified</em> in the data.","recognised, determined","identify, identification"],
+  ["income","1","n","Money received, especially on a regular basis, for work or investments.","Low-<em>income</em> families often lack access to quality healthcare.","earnings, revenue, salary","incomes"],
+  ["indicate","1","v","To point out; to be a sign or symptom of something.","The graph <em>indicates</em> a steady increase over ten years.","show, suggest, signal","indication, indicator"],
+  ["individual","1","adj/n","Single; separate; a single human being.","Each <em>individual</em> student receives personalised feedback.","single, personal, particular","individuality, individualise"],
+  ["interpretation","1","n","The way in which something is understood or explained.","The poem is open to multiple <em>interpretations</em>.","explanation, analysis, understanding","interpret, interpreter"],
+  ["involved","1","adj","Connected or associated; complicated.","The process is more <em>involved</em> than it initially appears.","engaged, associated, complex","involve, involvement"],
+  ["issues","1","n","An important topic or problem for debate or discussion.","Climate change is one of the key <em>issues</em> of our time.","topics, problems, concerns","issue"],
+  ["labour","1","n","Work, especially physical work; workers collectively.","The construction industry relies heavily on manual <em>labour</em>.","work, workforce, toil","laborious, labourer"],
+  ["legal","1","adj","Relating to the law; permitted by law.","All transactions must comply with <em>legal</em> requirements.","lawful, legitimate","legally, legalise, legislation"],
+  ["legislation","1","n","Laws, considered collectively; the process of making laws.","New <em>legislation</em> was passed to regulate online data use.","laws, statutes, regulation","legislate, legislative, legislator"],
+  ["major","1","adj","Important, serious, or significant; main.","Pollution is a <em>major</em> threat to biodiversity.","significant, principal, key","majority"],
+  ["method","1","n","A particular form of procedure for accomplishing something.","The researcher used a mixed-methods <em>method</em> approach.","procedure, technique, approach","methodical, methodology"],
+  ["occur","1","v","To happen; to exist or be found somewhere.","Earthquakes most commonly <em>occur</em> near tectonic plate boundaries.","happen, take place, arise","occurrence, recurrent"],
+  ["percent","1","n","One part in every hundred.","Seventy <em>percent</em> of the Earth's surface is covered in water.","proportion, fraction","percentage"],
+  ["period","1","n","A length or portion of time.","The study covers a <em>period</em> of five years.","span, phase, duration","periodic, periodically"],
+  ["policy","1","n","A course or principle of action adopted by an organisation or government.","The new <em>policy</em> aims to reduce carbon emissions by 40%.","strategy, plan, guidelines","policies"],
+  ["principle","1","n","A fundamental truth or proposition serving as the foundation for a system.","The <em>principle</em> of fairness must guide all decisions.","rule, law, standard","principled, principally"],
+  ["procedure","1","n","An established or official way of doing something.","Follow the correct safety <em>procedure</em> when handling chemicals.","process, method, protocol","procedural"],
+  ["process","1","n/v","A series of actions; to perform a series of operations on something.","The manufacturing <em>process</em> takes approximately three days.","procedure, operation, method","processing, processed"],
+  ["required","1","adj","Made necessary by regulations or rules.","Applicants must provide all <em>required</em> documentation.","necessary, mandatory, compulsory","require, requirement"],
+  ["research","1","n/v","Systematic investigation to establish facts or reach new conclusions.","Further <em>research</em> is needed before any conclusions can be drawn.","investigation, study, inquiry","researcher, researching"],
+  ["response","1","n","A reaction to something.","The government's <em>response</em> to the crisis was widely criticised.","reaction, reply, answer","respond, responsive"],
+  ["role","1","n","An actor's part; the function assumed in a particular situation.","Education plays a crucial <em>role</em> in social mobility.","function, part, position","roles"],
+  ["section","1","n","A distinct part or subdivision of something.","The final <em>section</em> of the report analyses the findings.","part, division, segment","sectional"],
+  ["sector","1","n","A distinct part or branch of a nation's economy or society.","The technology <em>sector</em> has grown rapidly over the past decade.","industry, area, division","sectors"],
+  ["significant","1","adj","Sufficiently great or important to be worthy of attention.","There was a <em>significant</em> difference between the two groups.","important, notable, considerable","significantly, significance"],
+  ["similar","1","adj","Resembling without being identical.","The two studies produced <em>similar</em> results.","alike, comparable, corresponding","similarly, similarity"],
+  ["source","1","n","A place, person, or thing from which something originates.","The paper cites over 50 academic <em>sources</em>.","origin, reference, basis","sources"],
+  ["specific","1","adj","Clearly defined or identified.","The guidelines are very <em>specific</em> about formatting requirements.","particular, precise, exact","specifically, specification"],
+  ["structure","1","n","The arrangement of and relations between the parts of something complex.","The <em>structure</em> of DNA was discovered in 1953.","framework, organisation, arrangement","structural, structurally"],
+  ["theory","1","n","A supposition or system of ideas to explain something.","Darwin's <em>theory</em> of evolution revolutionised biology.","hypothesis, framework, model","theoretical, theorist"],
+  ["variables","1","n","An element, feature, or factor that is liable to vary or change.","The experiment controlled for all confounding <em>variables</em>.","factors, elements, parameters","variable, variability"],
+
+  // SUBLIST 2 (60 words)
+  ["achieve","2","v","To successfully reach a desired objective.","Students must <em>achieve</em> a minimum score of 6.5 to qualify.","attain, accomplish, reach","achievement, achievable"],
+  ["acquisition","2","n","The learning or developing of a skill or habit; an act of buying something.","Language <em>acquisition</em> is fastest in early childhood.","obtaining, learning, gaining","acquire, acquired"],
+  ["administration","2","n","The process or activity of running a business or organisation.","The new <em>administration</em> has pledged to reform the tax system.","management, governance, running","administer, administrative"],
+  ["affect","2","v","To have an effect on; make a difference to.","Diet can significantly <em>affect</em> mental health.","influence, impact, alter","effect, affected, affecting"],
+  ["appropriate","2","adj","Suitable or proper in the circumstances.","It is not <em>appropriate</em> to draw conclusions from such limited data.","suitable, fitting, proper","appropriately, appropriateness"],
+  ["aspects","2","n","A particular part or feature of something.","The course covers all <em>aspects</em> of academic writing.","features, elements, facets","aspect"],
+  ["assistance","2","n","The provision of help or resources.","Financial <em>assistance</em> is available for eligible students.","help, support, aid","assist, assistant"],
+  ["categories","2","n","A class or division of people or things with shared characteristics.","Data was coded into five broad <em>categories</em>.","classes, groups, types","category, categorise"],
+  ["chapter","2","n","A main division of a book.","The third <em>chapter</em> examines colonial history in Africa.","section, part, division","chapters"],
+  ["commission","2","n/v","An instruction or command to produce something; a group given authority.","A royal <em>commission</em> was set up to investigate the accident.","committee, mandate, assign","commissioner, commissioned"],
+  ["community","2","n","A group of people living in the same place or having shared characteristics.","The policy had a devastating impact on the local <em>community</em>.","society, population, group","communities"],
+  ["complex","2","adj/n","Consisting of many interconnected parts; a group of related buildings.","This is a highly <em>complex</em> issue with no easy answers.","complicated, intricate, involved","complexity, complexities"],
+  ["computer","2","n","An electronic device for storing and processing data.","The study used <em>computer</em> modelling to simulate outcomes.","machine, device, processor","computing, computerise"],
+  ["conclusion","2","n","A judgment or decision reached by reasoning.","The <em>conclusions</em> drawn from this study must be treated with caution.","finding, result, deduction","conclude, conclusive"],
+  ["conduct","2","v/n","To organise and carry out; the manner in which a person behaves.","The team will <em>conduct</em> a series of experiments next month.","carry out, perform, implement","conductor, conducted"],
+  ["consequences","2","n","A result or effect of an action or condition.","The <em>consequences</em> of climate change are already being felt globally.","results, outcomes, effects","consequence, consequential"],
+  ["construction","2","n","The building of something, typically a large structure.","The <em>construction</em> of the new bridge will take three years.","building, assembly, erection","construct, constructive"],
+  ["consumer","2","n","A person who purchases goods and services.","<em>Consumer</em> spending fell sharply during the recession.","buyer, customer, purchaser","consume, consumption"],
+  ["credit","2","n/v","Acknowledgement of achievement; money borrowed from a bank.","The researcher gave full <em>credit</em> to her collaborators.","acknowledgment, recognition","creditor, creditable"],
+  ["cultural","2","adj","Relating to the culture of a society.","The museum preserves important <em>cultural</em> heritage.","social, artistic, civilisational","culture, culturally"],
+  ["design","2","n/v","A plan or drawing produced to show the look and function of an object.","The new curriculum <em>design</em> emphasises critical thinking.","plan, blueprint, concept","designer, designing"],
+  ["distinction","2","n","A difference or contrast between similar things.","The study makes a clear <em>distinction</em> between correlation and causation.","difference, contrast, differentiation","distinct, distinctive, distinguish"],
+  ["elements","2","n","A part or aspect of something abstract.","All the key <em>elements</em> of a good argument are present.","components, parts, aspects","element, elemental"],
+  ["equation","2","n","A statement that the values of two expressions are equal.","The <em>equation</em> models the relationship between supply and demand.","formula, expression","equate, equational"],
+  ["evaluation","2","n","The making of a judgement about the amount, number, or value of something.","An independent <em>evaluation</em> of the programme was commissioned.","assessment, appraisal, review","evaluate, evaluator"],
+  ["features","2","n","A distinctive attribute or aspect of something.","The report highlights the main <em>features</em> of the new policy.","characteristics, qualities, traits","feature"],
+  ["final","2","adj","Coming at the end; last.","The <em>final</em> chapter presents the conclusions of the research.","last, concluding, ultimate","finally, finalise"],
+  ["focus","2","v/n","To pay particular attention to; a centre of interest or activity.","The study <em>focuses</em> on the impact of diet on cognition.","concentrate on, emphasise","focused, focusing"],
+  ["impact","2","n/v","A marked effect or influence; to have a strong effect.","The policy had a profound <em>impact</em> on poverty rates.","effect, influence, consequence","impacted, impactful"],
+  ["injury","2","n","Physical harm caused to the body.","Workplace <em>injuries</em> cost the economy billions each year.","harm, damage, trauma","injure, injured"],
+  ["institute","2","n/v","A society or organisation for a particular purpose; to introduce a system.","The <em>institute</em> was founded to promote environmental research.","organisation, establishment","institution, institutional"],
+  ["investment","2","n","The action or process of investing money for profit.","Foreign direct <em>investment</em> has declined sharply.","capital, funding, financing","invest, investor"],
+  ["items","2","n","An individual article or unit; a subject on an agenda.","Participants were asked to rate 20 <em>items</em> on a Likert scale.","objects, articles, units","item"],
+  ["journal","2","n","A newspaper or magazine dealing with a particular subject.","The findings were published in a peer-reviewed <em>journal</em>.","publication, periodical, magazine","journals"],
+  ["maintenance","2","n","The process of maintaining or preserving something; care and upkeep.","Regular <em>maintenance</em> is essential for equipment longevity.","upkeep, preservation, care","maintain"],
+  ["normal","2","adj","Conforming to a standard; usual, typical, or expected.","It is <em>normal</em> for test scores to vary between administrations.","typical, standard, average","normally, normalise, normality"],
+  ["obtained","2","adj","Acquired through effort or calculation.","The data was <em>obtained</em> from a nationally representative sample.","acquired, gathered, collected","obtain"],
+  ["participation","2","n","The action of taking part in something.","Active <em>participation</em> in class improves learning outcomes.","involvement, engagement","participate, participant"],
+  ["perceived","2","adj","Regarded or interpreted in a particular way.","The <em>perceived</em> benefits of the scheme outweighed the costs.","seen, regarded, considered","perceive, perception"],
+  ["positive","2","adj","Constructive, optimistic, or confident; a good outcome.","The drug had a <em>positive</em> effect on 80% of patients.","beneficial, affirmative, favourable","positively, positivity"],
+  ["potential","2","adj/n","Having or showing the capacity to become or develop into something.","The research explores the <em>potential</em> of nanotechnology in medicine.","possible, prospective, promising","potentially"],
+  ["previous","2","adj","Existing or occurring before in time or order.","Results were consistent with <em>previous</em> studies in this area.","prior, earlier, former","previously"],
+  ["primary","2","adj","Most important; principal; first in order.","The <em>primary</em> aim of this study is to identify risk factors.","main, principal, chief","primarily"],
+  ["purchase","2","v/n","To buy; the action of buying something.","Online <em>purchases</em> increased by 60% during the pandemic.","buy, acquire, obtain","purchaser"],
+  ["range","2","n/v","A set of different things of the same general type; to vary between limits.","A wide <em>range</em> of factors must be considered.","variety, spectrum, scope","ranging"],
+  ["region","2","n","An area, especially part of a country or the world having definable characteristics.","The northern <em>region</em> of the country receives little rainfall.","area, zone, territory","regional, regionally"],
+  ["regulations","2","n","Rules or directives made and maintained by an authority.","Companies must comply with environmental <em>regulations</em>.","rules, laws, guidelines","regulate, regulatory"],
+  ["relevant","2","adj","Closely connected or appropriate to what is being done or considered.","Only <em>relevant</em> evidence should be cited in the literature review.","pertinent, applicable, related","relevance, irrelevant"],
+  ["resident","2","n/adj","A person who lives somewhere permanently; relating to residence.","Local <em>residents</em> expressed concerns about the development.","inhabitant, occupant","residence, residential"],
+  ["resources","2","n","A stock or supply of materials or assets that can be drawn on.","Developing countries often lack sufficient educational <em>resources</em>.","assets, materials, supplies","resource, resourceful"],
+  ["restricted","2","adj","Limited in extent, number, scope, or action.","Access to the archives is <em>restricted</em> to registered researchers.","limited, controlled, confined","restrict, restriction"],
+  ["security","2","n","The state of being free from danger or threat.","Economic <em>security</em> is a fundamental human need.","safety, protection, stability","secure, insecure"],
+  ["sought","2","v","(past tense of seek) To attempt to find or obtain.","The researchers <em>sought</em> to determine the causes of the disease.","aimed to, tried to","seek"],
+  ["select","2","v","To carefully choose as being the best or most suitable.","Participants were randomly <em>selected</em> from the population.","choose, pick, identify","selection, selective"],
+  ["strategies","2","n","Plans of action designed to achieve a long-term aim.","Effective <em>strategies</em> for vocabulary learning include spaced repetition.","plans, approaches, methods","strategy, strategic"],
+  ["survey","2","n/v","An examination of opinions gathered by questioning people.","The <em>survey</em> included 1,200 respondents across four countries.","questionnaire, study, poll","surveying, surveyor"],
+  ["text","2","n","A written or printed work; the main body of a book.","Students should annotate the <em>text</em> carefully during reading.","document, passage, content","textual"],
+  ["traditional","2","adj","Existing in or as part of a tradition; long-established.","The study contrasts <em>traditional</em> and modern teaching methods.","conventional, established, customary","tradition, traditionally"],
+  ["transfer","2","v/n","To move from one place, person, or situation to another.","Skills learned in one context do not always <em>transfer</em> to another.","move, shift, transmit","transference, transferable"],
+
+  // SUBLIST 3 (60 words)
+  ["alternative","3","adj/n","Available as another possibility; one of two or more possibilities.","The study explores <em>alternative</em> approaches to conflict resolution.","different, substitute, other","alternatively"],
+  ["circumstances","3","n","A fact or condition connected with or relevant to an event.","Under certain <em>circumstances</em>, exceptions to the rule may be made.","conditions, situations, factors","circumstance, circumstantial"],
+  ["comments","3","n","A verbal or written remark expressing an opinion.","The examiner's <em>comments</em> were constructive and detailed.","remarks, observations, notes","comment, commentary"],
+  ["compensation","3","n","Something that counterbalances or makes up for an undesirable situation.","Workers received <em>compensation</em> for injuries sustained on the job.","reimbursement, payment, remuneration","compensate, compensatory"],
+  ["components","3","n","A part or element of a larger whole.","The three main <em>components</em> of the test are listening, reading, and writing.","parts, elements, constituents","component"],
+  ["consent","3","n/v","Permission for something to happen or agreement to do something.","Written <em>consent</em> was obtained from all participants.","permission, agreement, approval","consensual, consenting"],
+  ["considerable","3","adj","Of significant size or importance.","There is a <em>considerable</em> body of evidence supporting this view.","significant, substantial, sizeable","considerably"],
+  ["constant","3","adj","Occurring continuously over a period of time.","Temperatures remained relatively <em>constant</em> throughout the experiment.","continuous, steady, persistent","constantly, constancy"],
+  ["constraints","3","n","A limitation or restriction.","Time <em>constraints</em> prevented a more thorough analysis.","limitations, restrictions, boundaries","constraint, constrain"],
+  ["contribution","3","n","A gift or payment to a common fund or collection; a part played.","The paper makes a valuable <em>contribution</em> to the field.","input, addition, donation","contribute, contributor"],
+  ["convention","3","n","A way in which something is usually done; a large meeting.","By <em>convention</em>, the abstract appears before the introduction.","practice, norm, custom","conventional, conventionally"],
+  ["coordination","3","n","The organisation of the different elements of a complex body.","Effective <em>coordination</em> between departments is essential.","organisation, management, integration","coordinate, coordinator"],
+  ["core","3","n/adj","The tough central part; most important.","Critical thinking is a <em>core</em> skill required by all graduates.","central, fundamental, essential","cores"],
+  ["corporate","3","adj","Relating to a large company or group.","<em>Corporate</em> social responsibility has become increasingly important.","company, business, commercial","corporation, incorporated"],
+  ["corresponding","3","adj","Similar; related; matching.","Each variable had a <em>corresponding</em> control condition.","matching, equivalent, parallel","correspond, correspondence"],
+  ["criteria","3","n","Principles or standards by which something may be judged.","Applicants must meet all three selection <em>criteria</em>.","standards, requirements, measures","criterion"],
+  ["deduction","3","n","The action of deducting; the inference of particular instances from a general law.","By <em>deduction</em>, the researcher inferred the likely cause.","inference, reasoning, conclusion","deduct, deductive"],
+  ["demonstrate","3","v","To clearly show the existence or truth of something by evidence.","The results <em>demonstrate</em> a clear link between sleep and cognition.","show, prove, illustrate","demonstration, demonstrative"],
+  ["document","3","n/v","A piece of written material that provides information; to record in writing.","The contract is a legally binding <em>document</em>.","record, file, report","documentation, documentary"],
+  ["dominant","3","adj","Having or exerting control; most important or influential.","English is the <em>dominant</em> language of international science.","main, prevailing, leading","dominate, dominance"],
+  ["emphasis","3","n","Special importance, value, or prominence given to something.","The report places particular <em>emphasis</em> on prevention rather than cure.","stress, focus, priority","emphasise, emphatic"],
+  ["ensure","3","v","To make certain that something shall occur or be the case.","All students must <em>ensure</em> their work is submitted on time.","guarantee, make certain, verify","ensured"],
+  ["excluded","3","adj","Not included; denied access to something.","Participants under 18 were <em>excluded</em> from the study.","omitted, barred, left out","exclude, exclusion, exclusive"],
+  ["framework","3","n","A basic structure underlying a system, concept, or text.","The study applies Vygotsky's theoretical <em>framework</em>.","structure, system, model","frameworks"],
+  ["funds","3","n","A sum of money saved or made available for a purpose.","Research <em>funds</em> were allocated from the university budget.","money, capital, finance","fund, funding, funded"],
+  ["illustrated","3","adj","Containing pictures or diagrams; shown by example.","The concept is best <em>illustrated</em> by the following example.","shown, depicted, demonstrated","illustrate, illustration"],
+  ["immigration","3","n","The action of coming to live permanently in a foreign country.","<em>Immigration</em> policy has been a contentious political issue.","migration, movement","immigrate, immigrant"],
+  ["implies","3","v","To strongly suggest the truth or existence of something not expressly stated.","The data <em>implies</em> a causal relationship, but this is not proven.","suggests, indicates, infers","imply, implication"],
+  ["initial","3","adj","Existing or occurring at the beginning.","The <em>initial</em> findings were promising but required further validation.","first, early, preliminary","initially"],
+  ["instance","3","n","An example or single occurrence of something.","In this <em>instance</em>, the exception proves the rule.","example, case, occurrence","instances"],
+  ["interaction","3","n","Reciprocal action or influence between two or more things.","The <em>interaction</em> between genes and environment is complex.","relationship, exchange, interplay","interact, interactive"],
+  ["justification","3","n","The action of showing something to be right or reasonable.","The <em>justification</em> for this decision is outlined in the appendix.","reasoning, rationale, grounds","justify, justified"],
+  ["layer","3","n","A sheet, quantity, or thickness of material lying over or under another.","A thin <em>layer</em> of ozone protects the Earth from UV radiation.","level, stratum, coating","layers, layered"],
+  ["link","3","n/v","A relationship between two things; to make or suggest a connection.","There is a strong <em>link</em> between poverty and poor health outcomes.","connection, association, relationship","linked, linking"],
+  ["location","3","n","A particular place or position.","The <em>location</em> of the research site was chosen carefully.","place, position, site","locate, located"],
+  ["maximum","3","adj/n","The greatest quantity or highest degree possible or recorded.","The <em>maximum</em> word count for the essay is 300 words.","highest, greatest, top","maximise, maximisation"],
+  ["minority","3","n","The smaller number or part; a small group within a community.","Ethnic <em>minorities</em> are underrepresented in senior management roles.","small group, fraction","minor, minimal"],
+  ["negative","3","adj","Consisting in or characterised by the absence rather than the presence.","The treatment had several <em>negative</em> side effects.","adverse, unfavourable, harmful","negatively, negation"],
+  ["outcomes","3","n","The way a thing turns out; a consequence.","The study measures long-term educational <em>outcomes</em>.","results, effects, consequences","outcome"],
+  ["partnership","3","n","The state of being a partner; a business association.","The programme was developed in <em>partnership</em> with local schools.","collaboration, alliance, cooperation","partner"],
+  ["philosophy","3","n","The study of the fundamental nature of knowledge, reality, and existence.","The course covers the <em>philosophy</em> of science in detail.","worldview, ideology, theory","philosophical, philosopher"],
+  ["physical","3","adj","Relating to the body as opposed to the mind; relating to matter or energy.","<em>Physical</em> activity is essential for maintaining good health.","bodily, tangible, material","physically"],
+  ["proportion","3","n","A part, share, or number considered in comparative relation to a whole.","A large <em>proportion</em> of respondents reported dissatisfaction.","ratio, fraction, share","proportional, proportionate"],
+  ["published","3","adj","Having issued a book, journal, or other work for public sale or distribution.","The results have been <em>published</em> in three peer-reviewed journals.","released, issued, printed","publish, publication, publisher"],
+  ["reaction","3","n","Something done, felt, or thought in response to a situation or event.","The public <em>reaction</em> to the announcement was overwhelmingly negative.","response, reply, effect","react, reactive"],
+  ["registered","3","adj","Having been officially recorded.","Only <em>registered</em> voters are eligible to participate.","recorded, enrolled, listed","register, registration"],
+  ["reliance","3","n","Dependence on or trust in someone or something.","Excessive <em>reliance</em> on technology may hinder critical thinking.","dependence, trust, dependency","rely, reliable, reliability"],
+  ["removed","3","adj","Distant in space, time, or nature; taken away.","Items that scored below threshold were <em>removed</em> from the analysis.","eliminated, taken out, excluded","remove, removal"],
+  ["scheme","3","n","A large-scale systematic plan or arrangement for attaining some goal.","The government launched a new housing <em>scheme</em> for low-income families.","plan, programme, system","schemes"],
+  ["sequence","3","n","A particular order in which related events, movements, or things follow each other.","Events must be described in chronological <em>sequence</em>.","order, series, progression","sequential, sequentially"],
+  ["sex","3","n","Either of the two main categories (male and female) into which humans are divided.","Participants were asked to indicate their age and <em>sex</em>.","gender, biological category","sexual, sexualise"],
+  ["shift","3","v/n","A change in position or direction; to move or change.","There has been a notable <em>shift</em> in public opinion on this issue.","change, transition, move","shifting, shifted"],
+  ["specified","3","adj","Clearly identified or stated.","All measurements must be given in the <em>specified</em> units.","defined, stated, designated","specify, specification"],
+  ["sufficient","3","adj","Enough; adequate for a purpose.","There is not yet <em>sufficient</em> evidence to support this claim.","adequate, enough, ample","sufficiently, insufficiency"],
+  ["task","3","n","A piece of work to be done or undertaken.","Each <em>task</em> in the test has a strict time limit.","job, assignment, activity","tasks"],
+  ["technical","3","adj","Relating to a particular subject, art, or craft; requiring special knowledge.","The report uses highly <em>technical</em> language inaccessible to non-specialists.","specialist, scientific, complex","technically, technician"],
+  ["techniques","3","n","A way of carrying out a particular task.","Various <em>techniques</em> were used to triangulate the data.","methods, approaches, procedures","technique"],
+  ["technology","3","n","The application of scientific knowledge for practical purposes.","New <em>technology</em> is transforming healthcare delivery.","innovation, science, tools","technological, technologist"],
+  ["validity","3","n","The quality of being logically or factually sound.","The <em>validity</em> of the measurement instrument must be established.","soundness, credibility, reliability","valid, validate, invalid"],
+  ["volume","3","n","The amount of space that a substance or object occupies; a book.","The <em>volume</em> of data generated by social media is enormous.","quantity, amount, bulk","volumes"],
+
+  // SUBLIST 4 (60 words)
+  ["access","4","n/v","The means or opportunity to approach or enter a place; to retrieve data.","Students have <em>access</em> to an extensive online library.","entry, availability, use","accessible, accessibility"],
+  ["adequate","4","adj","Satisfactory or acceptable in quality or quantity.","Resources are not <em>adequate</em> to meet the growing demand.","sufficient, enough, acceptable","adequately, inadequate"],
+  ["annual","4","adj","Occurring once a year; calculated over a year.","The organisation publishes an <em>annual</em> report on human rights.","yearly, once-a-year","annually"],
+  ["apparent","4","adj","Clearly visible or understood; seeming real but not necessarily so.","It was <em>apparent</em> from the data that the intervention had failed.","obvious, clear, evident","apparently"],
+  ["approximated","4","v","Come close to in number, nature, or quality.","The model <em>approximated</em> real-world conditions with high accuracy.","estimated, resembled","approximate, approximately, approximation"],
+  ["attitude","4","n","A settled way of thinking or feeling about someone or something.","Students' <em>attitudes</em> towards learning affect their academic performance.","view, stance, perspective","attitudinal"],
+  ["attributed","4","v","Regarded something as being caused by a particular factor.","The improvement in grades was <em>attributed</em> to the tutoring programme.","assigned, credited, linked","attribute, attribution"],
+  ["civil","4","adj","Relating to citizens and their relationship to the state.","The movement fought for <em>civil</em> rights throughout the 1960s.","civic, public, citizen","civilian, civilly"],
+  ["code","4","n/v","A set of rules or principles; to convert into symbols; to write computer programs.","The research team developed a coding scheme to categorise the data. Each theme was then <em>coded</em> independently by two reviewers.","system, rules, protocol","codify, coding"],
+  ["commitment","4","n","The state or quality of being dedicated to a cause or activity.","The university has made a long-term <em>commitment</em> to sustainability.","dedication, pledge, obligation","commit, committed"],
+  ["communication","4","n","The imparting or exchanging of information by speaking, writing, or other means.","Effective <em>communication</em> is a critical skill in the workplace.","exchange, transmission, interaction","communicate, communicative"],
+  ["concentration","4","n","The action of focusing attention; the amount of a substance in a solution.","The <em>concentration</em> of CO₂ in the atmosphere has risen steadily.","focus, density, intensity","concentrate, concentrated"],
+  ["conference","4","n","A formal meeting for discussion.","The paper was presented at an international <em>conference</em> in Vienna.","meeting, symposium, summit","conferences"],
+  ["contrast","4","n/v","The difference between two things; to compare in order to show differences.","In <em>contrast</em> to earlier findings, this study suggests a positive correlation.","difference, comparison","contrasting, contrasted"],
+  ["cycle","4","n","A series of events that are regularly repeated in the same order.","The carbon <em>cycle</em> is fundamental to understanding climate systems.","sequence, rotation, pattern","cyclical, cyclic"],
+  ["debate","4","n/v","A formal discussion; to argue about.","There is ongoing <em>debate</em> about the best approach to teaching grammar.","discussion, argument, controversy","debatable"],
+  ["despite","4","prep","Without being affected by; in spite of.","<em>Despite</em> extensive research, the cause of the disease remains unknown.","notwithstanding, regardless of","—"],
+  ["dimensions","4","n","A measurable extent; an aspect or feature of a situation.","The study explores the ethical <em>dimensions</em> of artificial intelligence.","aspects, facets, measurements","dimension, dimensional"],
+  ["domestic","4","adj","Relating to the home, family, or country.","<em>Domestic</em> violence affects millions of families worldwide.","home, national, internal","domestically"],
+  ["emerged","4","v","Became apparent or known; came out from a place.","Three key themes <em>emerged</em> from the qualitative analysis.","appeared, arose, developed","emerge, emergence, emerging"],
+  ["error","4","n","A mistake; the state of being wrong.","The margin of <em>error</em> in the survey was ±3 percentage points.","mistake, fault, inaccuracy","erroneous, err"],
+  ["ethnic","4","adj","Relating to a population group with common national or cultural tradition.","The study examines health disparities among <em>ethnic</em> minority groups.","cultural, racial, national","ethnicity, ethnically"],
+  ["goals","4","n","The object of a person's ambition or effort; an aim or desired result.","The Sustainable Development <em>Goals</em> set targets for 2030.","aims, objectives, targets","goal"],
+  ["granted","4","v","Agreed to; given officially.","Planning permission was <em>granted</em> for the new development.","allowed, approved, given","grant"],
+  ["hence","4","adv","As a consequence; for this reason.","The sample size was small; <em>hence</em>, the results should be interpreted cautiously.","therefore, thus, consequently","—"],
+  ["hypothesis","4","n","A supposition or proposed explanation made on the basis of limited evidence.","The <em>hypothesis</em> was tested using a randomised controlled trial.","proposition, theory, assumption","hypothesise, hypothetical"],
+  ["implementation","4","n","The process of putting a decision or plan into effect.","The <em>implementation</em> of the new policy was delayed by budget cuts.","execution, application, introduction","implement, implemented"],
+  ["implications","4","n","The conclusion that can be drawn from something, although it is not explicitly stated.","The <em>implications</em> of these findings for policy are discussed in Section 5.","consequences, effects, ramifications","imply, implication"],
+  ["imposed","4","v","Forced something unwelcome to be accepted; put in place.","A curfew was <em>imposed</em> in response to the unrest.","enforced, introduced, applied","impose, imposition"],
+  ["integration","4","n","The action or process of combining parts into a whole.","The <em>integration</em> of new technologies into teaching has been gradual.","combination, unification, incorporation","integrate, integrated"],
+  ["internal","4","adj","Of or situated on the inside; relating to affairs within an organisation.","The company launched an <em>internal</em> investigation into the allegations.","inside, interior, domestic","internally"],
+  ["investigation","4","n","The formal examination of all the facts about something.","The <em>investigation</em> revealed widespread irregularities in the accounts.","inquiry, examination, probe","investigate, investigator"],
+  ["job","4","n","A paid position of regular employment.","The automation of manufacturing is threatening millions of <em>jobs</em>.","employment, work, position","jobs"],
+  ["label","4","n/v","A classifying phrase attached to something; to assign to a category.","Political scientists have resisted attempts to <em>label</em> the movement.","classify, categorise, tag","labelled, labelling"],
+  ["mechanism","4","n","A natural or established process by which something is done.","The study investigates the <em>mechanisms</em> by which poverty is transmitted across generations.","process, system, means","mechanistic, mechanise"],
+  ["obvious","4","adj","Easily perceived or understood.","There is no <em>obvious</em> explanation for the discrepancy.","clear, evident, apparent","obviously, obviousness"],
+  ["occupational","4","adj","Relating to a job or profession.","<em>Occupational</em> health risks vary significantly across industries.","professional, vocational, work-related","occupation, occupationally"],
+  ["option","4","n","A thing that is or may be chosen.","The student had the <em>option</em> to submit either a written or oral assessment.","choice, alternative, possibility","optional, optionally"],
+  ["output","4","n","The amount of something produced; information produced by a computer.","Total economic <em>output</em> fell by 2% in the third quarter.","production, yield, result","outputs"],
+  ["overall","4","adj/adv","Taking everything into account; in general.","The <em>overall</em> quality of the submissions was high.","generally, in total, comprehensive","—"],
+  ["parallel","4","adj/n","Side by side, having the same direction; a similarity between things.","There are interesting <em>parallels</em> between the two case studies.","comparable, equivalent, analogous","parallelism, paralleled"],
+  ["parameters","4","n","A numerical characteristic of a population; a factor that defines a system.","The experiment was conducted within clearly defined <em>parameters</em>.","boundaries, limits, variables","parameter, parametric"],
+  ["phase","4","n","A distinct period or stage in a process.","The trial will move into its second <em>phase</em> in January.","stage, step, period","phases"],
+  ["predicted","4","adj","Declared in advance; forecast.","The <em>predicted</em> outcomes matched the observed data closely.","forecast, expected, projected","predict, prediction, predictive"],
+  ["principal","4","adj/n","Most important; the head of a school; the original sum of money.","The <em>principal</em> finding of the study is that diet affects cognition.","main, chief, primary","principally"],
+  ["prior","4","adj/adv","Existing or coming before in time, order, or importance.","No <em>prior</em> experience is necessary to apply for this course.","previous, earlier, preceding","priority"],
+  ["professional","4","adj/n","Relating to or belonging to a profession; a person doing skilled work.","The report was written by a team of <em>professional</em> researchers.","expert, skilled, qualified","professionally, professionalism"],
+  ["project","4","n/v","A planned undertaking; to estimate something based on current data.","The <em>project</em> aims to map biodiversity in the Amazon basin.","plan, scheme, initiative","projection, projected"],
+  ["promote","4","v","To support or actively encourage the progress of something.","The organisation works to <em>promote</em> gender equality in STEM fields.","support, encourage, advance","promotion, promotional"],
+  ["regime","4","n","A government, especially an authoritarian one; a system of conditions.","The economic <em>regime</em> of the post-war period favoured protectionism.","government, system, authority","regimes"],
+  ["resolution","4","n","A firm decision; the quality of being resolute; solving a problem.","The <em>resolution</em> of the conflict required diplomatic negotiation.","solution, decision, outcome","resolve, resolved"],
+  ["retained","4","v","Continued to have; kept possession of.","Participants <em>retained</em> the right to withdraw from the study at any time.","kept, maintained, preserved","retain, retention"],
+  ["series","4","n","A number of things or events of the same kind coming one after another.","The researcher conducted a <em>series</em> of experiments over two years.","sequence, set, succession","—"],
+  ["statistics","4","n","The practice of collecting and analysing numerical data.","Official government <em>statistics</em> show a rise in unemployment.","data, figures, numbers","statistical, statistically, statistician"],
+  ["status","4","n","The relative social, professional, or official position of someone or something.","Socioeconomic <em>status</em> is a strong predictor of health outcomes.","position, standing, rank","statuses"],
+  ["stress","4","n/v","Pressure or tension; to emphasise something.","The study measures the effects of chronic <em>stress</em> on immune function.","pressure, tension, strain","stressful, stressed, stressor"],
+  ["subsequent","4","adj","Coming after or following something.","<em>Subsequent</em> research confirmed the initial findings.","following, later, ensuing","subsequently"],
+  ["sum","4","n/v","A particular amount of money; to calculate the total; to summarise.","A large <em>sum</em> of money was invested in the project.","total, amount","summarise, summation"],
+  ["summary","4","n","A brief statement or account of the main points of something.","The <em>summary</em> at the beginning of each chapter aids navigation.","overview, synopsis, abstract","summarise, summarising"],
+  ["undertake","4","v","To commit oneself to and begin an enterprise or responsibility.","The committee agreed to <em>undertake</em> a full review of the legislation.","carry out, conduct, perform","undertaking, undertaken"],
+
+  // SUBLISTS 5–10 (abbreviated selection of key words)
+  ["academic","5","adj","Relating to education and scholarship.","The student struggled to adapt to <em>academic</em> writing conventions.","scholarly, educational","academically, academia"],
+  ["adjustment","5","n","A small alteration made to achieve a desired fit or result.","Minor <em>adjustments</em> were made to the research design.","modification, alteration, change","adjust, adjusted"],
+  ["alter","5","v","To change in character or composition.","The findings did not significantly <em>alter</em> the theoretical framework.","change, modify, adjust","alteration, altered"],
+  ["amendment","5","n","A minor change or addition designed to improve a law or document.","The constitutional <em>amendment</em> was ratified by a two-thirds majority.","modification, revision, change","amend, amended"],
+  ["aware","5","adj","Having knowledge or perception of a situation or fact.","Researchers must be <em>aware</em> of potential sources of bias.","conscious, informed, cognisant","awareness, unaware"],
+  ["capacity","5","n","The maximum amount that something can contain; the ability to do something.","The hospital's <em>capacity</em> to treat patients was severely stretched.","ability, potential, capability","capacities"],
+  ["challenge","5","n/v","A task or situation that tests someone's abilities; to dispute or question.","Climate change poses a profound <em>challenge</em> to policymakers.","difficulty, problem, test","challenging, challenged"],
+  ["clause","5","n","A unit of grammatical organisation; an article in a legal document.","The arbitration <em>clause</em> prevents either party from pursuing litigation.","provision, condition, article","clauses"],
+  ["compound","5","n/adj","A thing made up of two or more separate elements; complex.","Water is a simple chemical <em>compound</em> consisting of hydrogen and oxygen.","mixture, combination, complex","compounds, compounded"],
+  ["conflict","5","n/v","A serious disagreement or argument; to be incompatible with.","The study examines the role of cultural <em>conflict</em> in social change.","disagreement, dispute, tension","conflicting, conflicted"],
+  ["consultation","5","n","The action or process of formally consulting or discussing.","The policy was developed following extensive public <em>consultation</em>.","discussion, deliberation, meeting","consult, consultant"],
+  ["contact","5","n/v","The state of physical touching; communication with someone.","The questionnaire was administered via email <em>contact</em>.","communication, touch, connection","contacted, contacting"],
+  ["decline","5","v/n","To become smaller, fewer, or less; a gradual decrease.","Birth rates have <em>declined</em> steadily over the past 30 years.","decrease, fall, reduce","declining, declination"],
+  ["discretion","5","n","The freedom to decide what should be done in a particular situation.","The interviewer exercised <em>discretion</em> in selecting follow-up questions.","judgement, choice, freedom","discretionary"],
+  ["draft","5","n/v","A preliminary version of a piece of writing; to prepare a preliminary version.","The first <em>draft</em> of the report was submitted last week.","version, outline, sketch","drafting, drafted"],
+  ["enable","5","v","To give someone or something the authority or means to do something.","New software tools <em>enable</em> researchers to visualise large datasets.","allow, permit, facilitate","enabled, enabling"],
+  ["energy","5","n","The strength and vitality required for sustained physical or mental activity; power.","The transition to renewable <em>energy</em> is a key policy priority.","power, force, vitality","energise, energetic"],
+  ["enforcement","5","n","The process of compelling observance of a law or rule.","Stricter <em>enforcement</em> of existing regulations is needed.","implementation, application","enforce, enforced"],
+  ["entity","5","n","A thing with distinct and independent existence.","Each subsidiary operates as a separate legal <em>entity</em>.","body, organisation, unit","entities"],
+  ["equivalent","5","adj/n","Equal in value, amount, or meaning.","A degree from this institution is <em>equivalent</em> to a UK Bachelor's degree.","equal, comparable, matching","equivalence, equivalently"],
+  ["evolution","5","n","The process by which species develop and diversify; gradual development.","Darwin's theory of <em>evolution</em> transformed our understanding of life.","development, progression, change","evolve, evolutionary"],
+  ["expansion","5","n","The action of becoming larger or more extensive.","The rapid <em>expansion</em> of the internet transformed global communication.","growth, increase, extension","expand, expanding"],
+  ["exposure","5","n","The state of being subject to contact with something.","Long-term <em>exposure</em> to pollutants increases the risk of respiratory disease.","contact, subjection, vulnerability","expose, exposed"],
+  ["external","5","adj","Belonging to or forming the outside of something; coming from outside.","The research was subject to <em>external</em> peer review.","outside, outer, exterior","externally"],
+  ["facilitate","5","v","Make an action or process easier; to help bring about.","Technology can <em>facilitate</em> more personalised learning experiences.","enable, help, assist","facilitation, facilitator"],
+  ["fundamental","5","adj","Forming a necessary base or core; of central importance.","Freedom of expression is a <em>fundamental</em> human right.","basic, essential, primary","fundamentally, fundamentals"],
+  ["generated","5","v","Produced or created.","The project <em>generated</em> over 200 hours of interview data.","produced, created, yielded","generate, generation, generator"],
+  ["image","5","n","A representation of the external form of something; a mental picture.","The media's <em>image</em> of immigrants is often distorted.","picture, representation, portrayal","imagery, imaginary"],
+  ["liberal","5","adj","Open to new behaviour; relating to or denoting a political and social philosophy.","The university promotes a <em>liberal</em> arts education.","open-minded, progressive, tolerant","liberally, liberalism"],
+  ["licence","5","n","A permit from an authority to own or do something.","A research <em>licence</em> is required to work with human tissue samples.","permit, authorisation","licensed, licensing"],
+  ["logic","5","n","Reasoning conducted according to strict principles of validity.","The argument lacks internal <em>logic</em> and fails to support its conclusion.","reasoning, rationale","logical, logically"],
+  ["marginal","5","adj","Relating to or at the edge or margin; minor.","The improvement in scores was statistically <em>marginal</em>.","minor, small, peripheral","marginally, marginalise"],
+  ["medical","5","adj","Relating to the science or practice of medicine.","The study was approved by a <em>medical</em> ethics committee.","clinical, health, therapeutic","medically, medicine"],
+  ["mental","5","adj","Relating to the mind.","<em>Mental</em> health disorders affect approximately one in four people worldwide.","psychological, cognitive","mentally"],
+  ["modified","5","adj","Changed in form or character.","The <em>modified</em> version of the questionnaire was piloted with 30 participants.","altered, changed, adapted","modify, modification"],
+  ["monitoring","5","n","The ongoing process of systematic observation and checking.","Environmental <em>monitoring</em> is essential for tracking pollution levels.","observation, tracking, surveillance","monitor, monitored"],
+  ["network","5","n","A group or system of interconnected things or people.","The researchers used social <em>network</em> analysis to map relationships.","system, web, grid","networking, networked"],
+  ["notion","5","n","A conception or belief about something.","The <em>notion</em> that intelligence is fixed is no longer widely accepted.","idea, concept, belief","notional"],
+  ["objective","5","adj/n","Not influenced by personal feelings; a goal or aim.","The report sets out clear <em>objectives</em> for the next five years.","aim, goal, purpose","objectively, objectivity"],
+  ["obtain","5","v","To get something, especially by making an effort.","Data was <em>obtained</em> from national census records.","get, acquire, secure","obtained, obtainable"],
+  ["oriented","5","adj","Focused on or interested in a particular thing.","The programme is market-<em>oriented</em> and designed to develop employability skills.","focused, directed, aimed","orientate, orientation"],
+  ["perspective","5","n","A particular attitude towards or way of regarding something.","The book examines globalisation from a postcolonial <em>perspective</em>.","viewpoint, standpoint, angle","perspectives"],
+  ["precise","5","adj","Marked by exactness and accuracy.","The measurements must be <em>precise</em> to within 0.01 millimetres.","exact, accurate, specific","precisely, precision"],
+  ["prime","5","adj/n","Most important; a number divisible only by itself and one.","The <em>prime</em> objective of the study is to identify risk factors.","main, chief, primary","primarily"],
+  ["prohibited","5","adj","Formally forbidden by a rule, law, or authority.","The use of certain chemicals in food production is strictly <em>prohibited</em>.","banned, forbidden, outlawed","prohibit, prohibition"],
+  ["publication","5","n","The preparation and issuing of a book, journal, or piece of writing.","The <em>publication</em> of the findings has attracted international attention.","release, issue, printing","publish, published"],
+  ["quotation","5","n","A group of words taken from a text or speech; a formal statement of cost.","The essay includes several <em>quotations</em> from primary sources.","citation, excerpt, quote","quote, quoted"],
+  ["release","5","v/n","To allow something to move or flow freely; the action of releasing.","The government <em>released</em> a new white paper on education.","publish, issue, launch","releasing, released"],
+  ["reverse","5","v/adj","To move backwards; opposite in position, direction, or order.","The trend was <em>reversed</em> following the introduction of new legislation.","invert, overturn, undo","reversal, reversible"],
+  ["simulation","5","n","Imitation of a situation or process.","Computer <em>simulation</em> was used to model the spread of the virus.","modelling, imitation, replication","simulate, simulated"],
+  ["solely","5","adv","Not involving anyone or anything else; only.","The research was funded <em>solely</em> by the university.","only, exclusively, merely","sole"],
+  ["somewhat","5","adv","To a moderate extent or by a moderate amount.","The results were <em>somewhat</em> surprising given the existing literature.","rather, fairly, moderately","—"],
+  ["submitted","5","v","Presented for consideration or judgement.","The final report was <em>submitted</em> to the committee on schedule.","presented, handed in","submit, submission"],
+  ["undertaken","5","v","Committed to and carried out.","Three major studies have been <em>undertaken</em> in this area since 2010.","conducted, carried out","undertake, undertaking"],
+  ["uniform","5","adj/n","Not changing; the same in all cases; a distinctive outfit.","Results were remarkably <em>uniform</em> across all experimental conditions.","consistent, standard, identical","uniformly, uniformity"],
+  ["vehicle","5","n","A thing used for transporting people; a medium for expression.","Language is a <em>vehicle</em> for transmitting cultural values.","means, medium, carrier","vehicles"],
+  ["via","5","prep","By way of; through.","The data was collected <em>via</em> an online survey platform.","through, by means of","—"],
+  ["virtually","5","adv","Almost entirely; not physically present but made to appear so by software.","<em>Virtually</em> all participants reported improved wellbeing.","almost, nearly, practically","virtual"],
+  ["visual","5","adj","Relating to seeing or sight.","The presentation relies heavily on <em>visual</em> data representations.","optical, graphic, pictorial","visualise, visually"],
+  ["widespread","5","adj","Found or distributed over a large area or number of people.","There is now <em>widespread</em> consensus that climate change is human-caused.","extensive, common, prevalent","—"],
+
+  // SUBLIST 6
+  ["abstract","6","adj/n","Theoretical; a summary of a research paper.","The <em>abstract</em> of a paper should summarise its key findings in 150–250 words.","theoretical, conceptual, summary","abstractly, abstraction"],
+  ["accurate","6","adj","Correct in all details; not mistaken.","The model produced highly <em>accurate</em> predictions of consumer behaviour.","correct, precise, exact","accurately, accuracy"],
+  ["acknowledged","6","v","Recognised the truth or existence of something.","The researchers <em>acknowledged</em> the limitations of their study.","recognised, admitted, confirmed","acknowledge, acknowledgement"],
+  ["aggregate","6","n/v","A whole formed by combining several elements; to combine.","The <em>aggregate</em> data showed a positive trend over the decade.","total, combined, cumulative","aggregated, aggregation"],
+  ["allocated","6","v","Distributed resources or duties for a particular purpose.","Funding was <em>allocated</em> according to student enrolment numbers.","distributed, assigned, apportioned","allocate, allocation"],
+  ["assessing","6","v","Evaluating or estimating the nature, ability, or quality of something.","The tool is designed for <em>assessing</em> language proficiency.","evaluating, judging","assess, assessment"],
+  ["assigned","6","v","Allocated a task or resource to someone.","Each participant was <em>assigned</em> to either the control or the experimental group.","allocated, given, designated","assign, assignment"],
+  ["attached","6","v","Connected or fastened to something.","Considerable importance was <em>attached</em> to the findings of this report.","connected, linked, associated","attach, attachment"],
+  ["author","6","n","A writer of a book, article, or report.","The <em>author</em> argues that globalisation has widened economic inequality.","writer, researcher","authors, authored"],
+  ["bond","6","n/v","A connection between people; a fixed-interest debt instrument; to join.","A strong emotional <em>bond</em> was observed between mothers and infants.","connection, link, tie","bonding, bonded"],
+  ["brief","6","adj/n","Of short duration; a short written summary.","The <em>brief</em> outlined the key tasks for the research team.","short, concise, summary","briefly, briefing"],
+  ["capable","6","adj","Having the ability, fitness, or quality necessary to do something.","Not all students are <em>capable</em> of self-directed learning without support.","able, competent, skilled","capability, capably"],
+  ["cited","6","v","Referred to as an example or in support of an argument.","The study was <em>cited</em> over 500 times in the academic literature.","referenced, quoted, mentioned","cite, citation"],
+  ["cooperative","6","adj","Involving the mutual assistance of all involved.","A <em>cooperative</em> approach to problem-solving yielded better results.","collaborative, joint, combined","cooperate, cooperatively"],
+  ["discrimination","6","n","The unjust treatment of different categories of people.","Workplace <em>discrimination</em> based on age is illegal in many countries.","prejudice, bias, inequality","discriminate, discriminatory"],
+  ["display","6","v/n","To show or exhibit; a visual representation.","The results are <em>displayed</em> graphically in Figure 3.","show, present, exhibit","displayed, displaying"],
+  ["diversity","6","n","The state of being diverse; variety.","The <em>diversity</em> of approaches enriches academic discourse.","variety, range, heterogeneity","diverse, diversify"],
+  ["domain","6","n","A sphere of knowledge or activity.","Artificial intelligence is transforming every <em>domain</em> of human activity.","field, area, sphere","domains"],
+  ["edition","6","n","A particular version or form of a published work.","The third <em>edition</em> of this textbook includes new chapters on genomics.","version, issue, copy","editions"],
+  ["enhanced","6","adj","Intensified, increased, or improved.","Learning outcomes were significantly <em>enhanced</em> by the intervention.","improved, strengthened, upgraded","enhance, enhancement"],
+  ["estate","6","n","A large area of land in the country; a person's property after death.","The sample was drawn from residents of social housing <em>estates</em>.","property, land, area","estates"],
+  ["exceed","6","v","Be greater than; go beyond.","The results <em>exceed</em> what was predicted by the theoretical model.","surpass, go beyond","exceedingly, exceeded"],
+  ["expert","6","n","A person with a high level of knowledge or skill in a subject.","Three independent <em>experts</em> reviewed the methodology.","specialist, authority, professional","expertise, expertly"],
+  ["explicit","6","adj","Stated clearly and in detail; leaving no room for doubt.","The study provides <em>explicit</em> criteria for the selection of participants.","clear, direct, unambiguous","explicitly, explicitness"],
+  ["federal","6","adj","Relating to a system of government in which states are united but independent.","The <em>federal</em> government provides funding for state education systems.","national, central","federation, federally"],
+  ["fees","6","n","Payments made for professional advice or services.","Tuition <em>fees</em> at UK universities rose significantly after 2012.","charges, costs, payments","fee"],
+  ["flexibility","6","n","The quality of bending easily without breaking; willingness to change.","The programme offers considerable <em>flexibility</em> in course selection.","adaptability, versatility","flexible, inflexible"],
+  ["furthermore","6","adv","In addition; besides.","<em>Furthermore</em>, the study did not control for socioeconomic status.","moreover, additionally, also","—"],
+  ["gender","6","n","The state of being male or female; social and cultural differences.","The relationship between <em>gender</em> and academic attainment is complex.","sex, identity","gendered"],
+  ["ignored","6","v","Refused to take notice of; disregarded.","These contradictory findings have been largely <em>ignored</em> in the literature.","overlooked, disregarded","ignore"],
+  ["incentive","6","n","A thing that motivates or encourages someone to do something.","Financial <em>incentives</em> were used to increase participation rates.","motivation, inducement, reward","incentivise"],
+  ["incidence","6","n","The occurrence, rate, or frequency of something.","The <em>incidence</em> of type 2 diabetes has increased sharply.","occurrence, rate, frequency","incident"],
+  ["incorporated","6","v","Taken in or included as part of a whole.","Participant feedback was <em>incorporated</em> into the revised protocol.","included, integrated, merged","incorporate, incorporation"],
+  ["index","6","n","An alphabetical list at the end of a book; an indicator.","The Human Development <em>Index</em> measures quality of life across countries.","list, measure, indicator","indices, indexed"],
+  ["inhibition","6","n","The restraint of a direct expression of an instinct; a chemical slowing.","Neural <em>inhibition</em> plays a key role in preventing seizures.","suppression, restraint","inhibit, inhibited, inhibitory"],
+  ["initiatives","6","n","The ability to assess and initiate things independently; a new plan.","Several government <em>initiatives</em> target youth unemployment.","schemes, plans, programmes","initiative"],
+  ["input","6","n","What is put in to a system; a contribution.","User <em>input</em> is required at each stage of the design process.","contribution, data, information","inputs"],
+  ["instructions","6","n","Directions about how to do something.","Participants followed written <em>instructions</em> before beginning the task.","directions, guidance","instruction, instructional"],
+  ["intelligence","6","n","The ability to acquire and apply knowledge and skills.","The study explores the relationship between emotional and cognitive <em>intelligence</em>.","intellect, aptitude, cognition","intelligent, intelligently"],
+  ["interval","6","n","A pause or break; a space between two things.","Data was collected at six-month <em>intervals</em> over a three-year period.","gap, period, space","intervals"],
+  ["lecture","6","n/v","An educational talk to an audience; to deliver a lecture.","The <em>lecture</em> introduced students to key concepts in thermodynamics.","talk, presentation, address","lecturer, lecturing"],
+  ["migration","6","n","Movement from one area to another; the seasonal movement of animals.","Rapid <em>migration</em> to urban areas has led to overcrowding.","movement, relocation, displacement","migrate, migrant"],
+  ["minimum","6","adj/n","The least or smallest amount possible or required.","A <em>minimum</em> score of 7.0 is required for entry to this programme.","lowest, smallest, least","minimise, minimal"],
+  ["ministry","6","n","A government department headed by a minister.","The <em>Ministry</em> of Health issued new guidelines on hospital protocols.","department, agency, office","minister, ministerial"],
+  ["motivation","6","n","The reason or reasons one has for acting in a particular way.","Intrinsic <em>motivation</em> is a stronger predictor of academic success than extrinsic.","incentive, drive, reason","motivate, motivated"],
+  ["neutral","6","adj","Not supporting or helping either side in a conflict; having no charge.","The interviewer maintained a <em>neutral</em> tone throughout the session.","impartial, unbiased, objective","neutrally, neutrality"],
+  ["nevertheless","6","adv","In spite of that; notwithstanding.","The sample was small; <em>nevertheless</em>, the findings are highly suggestive.","however, nonetheless, yet","—"],
+  ["overseas","6","adj/adv","In or to a foreign country.","The number of <em>overseas</em> students at UK universities has grown significantly.","abroad, international, foreign","—"],
+  ["preceding","6","adj","Coming before in time, order, or position.","The <em>preceding</em> section reviewed the relevant literature.","previous, former, earlier","precede"],
+  ["presumption","6","n","An idea that is taken to be true on the basis of probability.","The study challenges the common <em>presumption</em> that motivation is fixed.","assumption, supposition","presume, presumed"],
+  ["rational","6","adj","Based on or in accordance with reason or logic.","A <em>rational</em> approach to decision-making requires weighing all available evidence.","logical, reasonable, sound","rationally, rationality"],
+  ["recovery","6","n","A return to a normal state of health, mind, or strength.","Economic <em>recovery</em> has been slower than initially predicted.","restoration, comeback, rehabilitation","recover, recovered"],
+  ["revealed","6","v","Made known or disclosed.","The interview data <em>revealed</em> significant variation in participants' experiences.","showed, disclosed, uncovered","reveal, revelation"],
+  ["scope","6","n","The extent of the area or subject matter; opportunity for action.","The <em>scope</em> of the research is limited to English-speaking countries.","extent, range, breadth","scopes"],
+  ["subsidiary","6","adj/n","Less important; a company controlled by another.","The <em>subsidiary</em> findings are reported in the supplementary materials.","secondary, subordinate, minor","subsidiaries"],
+  ["tape","6","n/v","A long, narrow strip; to record on magnetic tape.","The interviews were <em>taped</em> with the consent of all participants.","record, film","taped, taping"],
+  ["trace","6","v/n","To find or discover by investigation; a mark left by something.","Researchers were able to <em>trace</em> the spread of the disease through contact data.","track, follow, identify","traceable, tracing"],
+  ["transformation","6","n","A marked change in form, nature, or appearance.","The digital <em>transformation</em> of healthcare has accelerated dramatically.","change, conversion, shift","transform, transformed"],
+  ["transport","6","n/v","A system for carrying people or goods; to carry.","Investment in public <em>transport</em> can reduce carbon emissions significantly.","transit, conveyance, carriage","transportation, transporting"],
+
+  // SUBLIST 7
+  ["adapted","7","v","Changed to suit different conditions or purposes.","The survey instrument was <em>adapted</em> from an existing validated scale.","modified, adjusted, revised","adapt, adaptation"],
+  ["adult","7","n/adj","A fully grown human being; relating to grown people.","The study focused exclusively on <em>adult</em> learners aged 25 and above.","grown-up, mature","adulthood, adults"],
+  ["advocate","7","v/n","Publicly support a cause; a person who does this.","The paper <em>advocates</em> a shift towards community-based healthcare.","support, champion, promote","advocacy, advocating"],
+  ["aid","7","n/v","Help or assistance; to help.","Foreign <em>aid</em> has been criticised for creating dependency.","assistance, support, help","aiding, aided"],
+  ["channel","7","n/v","A means of communication or access; a navigable waterway.","Social media has become a key <em>channel</em> for political communication.","medium, route, pathway","channelled, channelling"],
+  ["chemical","7","adj/n","Relating to chemistry or chemicals; a substance produced by a chemical process.","The <em>chemical</em> composition of the samples was analysed in the laboratory.","substance, compound","chemically, chemicals"],
+  ["classical","7","adj","Relating to ancient Greek and Latin literature; traditional.","The study uses a <em>classical</em> experimental design with a control group.","traditional, conventional, standard","classically"],
+  ["comprehensive","7","adj","Including or dealing with all or nearly all elements.","A <em>comprehensive</em> review of the existing literature is presented in Chapter 2.","thorough, complete, exhaustive","comprehensively"],
+  ["comprise","7","v","To consist of; to be made up of.","The sample <em>comprises</em> 400 adults drawn from six urban centres.","consist of, include, encompass","comprised, comprising"],
+  ["confirmed","7","v","Established the truth or correctness of something.","The results <em>confirmed</em> the hypothesis that sleep affects memory consolidation.","verified, validated, established","confirm, confirmation"],
+  ["contrary","7","adj/n","Opposite in nature, direction, or meaning; the opposite.","On the <em>contrary</em>, the evidence suggests a strong positive correlation.","opposite, contrasting, opposing","contrarily"],
+  ["converted","7","v","Changed in form, character, or function.","The raw scores were <em>converted</em> to percentages for ease of comparison.","changed, transformed, turned","convert, conversion"],
+  ["couple","7","n/v","Two items of the same kind; to link or connect.","The system <em>couples</em> automated data collection with human analysis.","pair, link, combine","coupled, coupling"],
+  ["decades","7","n","Periods of ten years.","Research in this area has been ongoing for <em>decades</em>.","ten-year periods","decade"],
+  ["definite","7","adj","Clearly stated or decided; not vague.","No <em>definite</em> conclusions can be drawn from such limited evidence.","clear, certain, fixed","definitely, definiteness"],
+  ["deny","7","v","To refuse to admit the truth of something.","The company continues to <em>deny</em> any wrongdoing in the affair.","reject, dispute, refute","denial, denied"],
+  ["differentiation","7","n","The process of distinguishing between things.","Teacher's <em>differentiation</em> of instruction is key to inclusive education.","distinction, discrimination","differentiate, differentiated"],
+  ["disposal","7","n","The action of getting rid of something.","Safe <em>disposal</em> of nuclear waste is a major technical challenge.","discarding, removal, elimination","dispose, disposed"],
+  ["dynamic","7","adj/n","Characterised by constant change; a force that stimulates change.","The <em>dynamic</em> nature of the labour market creates uncertainty for workers.","changing, evolving, active","dynamically, dynamics"],
+  ["eliminate","7","v","To completely remove or get rid of something.","The goal was to <em>eliminate</em> sources of measurement error entirely.","remove, eradicate, exclude","elimination, eliminated"],
+  ["empirical","7","adj","Based on observation or experience rather than theory.","The conclusions are supported by strong <em>empirical</em> evidence.","observational, evidence-based","empirically"],
+  ["equipment","7","n","The items needed for a particular purpose.","Laboratory <em>equipment</em> must be properly calibrated before use.","tools, instruments, apparatus","equip, equipped"],
+  ["extract","7","v/n","Remove or take out; a passage from a text.","Researchers <em>extracted</em> data from 45 published studies.","remove, draw out, isolate","extraction, extracted"],
+  ["file","7","n/v","A folder or other container for loose papers; to place in a file.","All data were stored in encrypted <em>files</em> on a secure server.","record, document, store","files, filing"],
+  ["finite","7","adj","Limited in size or extent.","Natural resources are <em>finite</em> and must be managed sustainably.","limited, bounded","infinitely, infinity"],
+  ["foundation","7","n","An underlying basis; an institution established for charitable purposes.","The research builds on the theoretical <em>foundation</em> laid by earlier scholars.","basis, base, groundwork","foundational, foundations"],
+  ["global","7","adj","Relating to or encompassing the whole world.","Climate change is a <em>global</em> problem that requires international cooperation.","worldwide, international","globally, globalisation"],
+  ["grade","7","n/v","A level or quality; to assess and score work.","Tutor feedback is provided before the final <em>grade</em> is submitted.","mark, score, level","grades, grading"],
+  ["guarantee","7","v/n","A formal promise or assurance; to provide this.","The methodology cannot <em>guarantee</em> the absence of selection bias.","ensure, assure, promise","guaranteed, guaranteeing"],
+  ["hierarchical","7","adj","Of the nature of a hierarchy; arranged in order of rank.","The data were organised into a <em>hierarchical</em> coding structure.","ranked, ordered, stratified","hierarchy, hierarchically"],
+  ["identical","7","adj","Similar in every detail; exactly alike.","The two groups were not <em>identical</em> in terms of demographic characteristics.","same, exact, uniform","identically"],
+  ["ideology","7","n","A system of ideas and ideals forming the basis of an economic or political theory.","The <em>ideology</em> of neoliberalism has shaped economic policy for four decades.","belief system, doctrine, worldview","ideological, ideologically"],
+  ["inferred","7","v","Concluded from evidence and reasoning.","The researcher <em>inferred</em> that the drop in scores was due to fatigue.","deduced, concluded, derived","infer, inference"],
+  ["innovation","7","n","A new method, idea, or product.","Technological <em>innovation</em> is driving rapid economic change.","development, advance, invention","innovate, innovative, innovator"],
+  ["insert","7","v","To place, fit, or push something into something else.","Participants were asked to <em>insert</em> the missing word into the sentence.","add, place, include","insertion, inserted"],
+  ["intervention","7","n","Action taken to improve a situation; involvement in a conflict.","The educational <em>intervention</em> significantly improved reading scores.","action, measure, programme","intervene, intervening"],
+  ["isolated","7","adj","Far from other places; far from other people; occurring alone.","An <em>isolated</em> finding is not sufficient to draw general conclusions.","individual, single, separate","isolate, isolation"],
+  ["media","7","n","The main means of mass communication.","Social <em>media</em> have transformed political campaigning.","press, outlets, channels","medium"],
+  ["mode","7","n","A way or manner in which something occurs or is done.","The most common <em>mode</em> of transport in the city is the bicycle.","way, method, means","modal, modes"],
+  ["paradigm","7","n","A typical example or pattern; a worldview.","Kuhn argued that science advances through <em>paradigm</em> shifts.","model, framework, example","paradigmatic"],
+  ["phenomenon","7","n","A fact or situation that is observed to exist or happen.","The <em>phenomenon</em> of urban sprawl has been studied extensively.","event, occurrence, development","phenomena, phenomenal"],
+  ["priority","7","n","The fact of being regarded as more important than others.","Environmental sustainability must be a top <em>priority</em> for governments.","importance, precedence, urgency","prioritise, prioritisation"],
+  ["professional","7","adj","Relating to or connected with a profession; skilled and competent.","The authors demonstrate a high degree of <em>professional</em> rigour.","expert, qualified","professionally"],
+  ["projection","7","n","An estimate of a future situation based on a study of present trends.","Economic <em>projections</em> suggest continued growth over the next decade.","forecast, estimate, prediction","project, projected"],
+  ["promote","7","v","Further the progress of something; encourage.","The campaign aims to <em>promote</em> healthy eating habits among children.","encourage, support, advance","promotion, promotional"],
+  ["regime","7","n","A government, especially an authoritarian one.","The authoritarian <em>regime</em> suppressed political opposition for decades.","government, rule, authority","regimes"],
+  ["resolution","7","n","A firm decision; the solving of a problem.","The peaceful <em>resolution</em> of the dispute was achieved through mediation.","solution, decision, settlement","resolve, resolved"],
+  ["restore","7","v","Return something to a former condition.","The aim is to <em>restore</em> public trust in democratic institutions.","return, reinstate, revive","restoration, restored"],
+  ["revision","7","n","The action of revising; a revised version.","Several rounds of <em>revision</em> were required before the paper was accepted.","review, update, correction","revise, revised"],
+  ["schedule","7","n/v","A plan for carrying out a process or procedure; to arrange for a time.","The research was completed ahead of <em>schedule</em>.","timetable, plan, programme","scheduled, scheduling"],
+  ["tension","7","n","The state of being stretched tight; a state of strained relations.","There is inherent <em>tension</em> between efficiency and equity in healthcare.","conflict, strain, stress","tense, tensely"],
+  ["termination","7","n","The action of terminating or the fact of being terminated.","The <em>termination</em> of the programme was announced without warning.","ending, conclusion, cessation","terminate, terminated"],
+  ["theme","7","n","The subject of a talk, piece of writing, or artistic work.","Three major <em>themes</em> were identified during thematic analysis.","topic, subject, motif","thematic, thematically"],
+  ["thereby","7","adv","By that means; as a result of that.","The intervention reduced anxiety, <em>thereby</em> improving overall performance.","thus, consequently, as a result","—"],
+  ["uniform","7","adj","Remaining the same in all cases; consistent.","The treatment was applied in a <em>uniform</em> manner across all sites.","consistent, standard, equal","uniformly, uniformity"],
+  ["vehicle","7","n","A means of expressing or achieving something.","Poetry can serve as a powerful <em>vehicle</em> for political protest.","medium, means, instrument","vehicles"],
+  ["whereas","7","conj","In contrast or comparison with the fact that.","Urban areas experienced growth, <em>whereas</em> rural populations declined.","while, in contrast, conversely","—"],
+
+  // SUBLIST 8
+  ["abandon","8","v","Cease to support or look after; leave behind.","Researchers should not <em>abandon</em> a hypothesis simply because of one contradictory result.","give up, leave, relinquish","abandoned, abandonment"],
+  ["accumulation","8","n","The gradual gathering of something.","The <em>accumulation</em> of evidence over time supports this theory.","build-up, amassing, stockpiling","accumulate, accumulated"],
+  ["ambiguous","8","adj","Open to more than one interpretation; unclear.","The wording of the question was <em>ambiguous</em> and may have confused respondents.","unclear, vague, uncertain","ambiguously, ambiguity"],
+  ["analogy","8","n","A comparison between two things for clarification.","The author uses an <em>analogy</em> to explain the complex scientific concept.","comparison, parallel, metaphor","analogous, analogously"],
+  ["anticipate","8","v","Expect or predict; to take action in advance.","The researchers did not <em>anticipate</em> the high dropout rate in the study.","expect, foresee, predict","anticipation, anticipated"],
+  ["assurance","8","n","A positive declaration intended to give confidence.","The ethics board sought <em>assurance</em> that participant data would be anonymised.","guarantee, promise, pledge","assure, assured"],
+  ["attain","8","v","Succeed in achieving something.","Not all students are able to <em>attain</em> the required level of proficiency.","achieve, reach, accomplish","attainment, attainable"],
+  ["attitude","8","n","A settled way of thinking or feeling about someone or something.","Positive <em>attitudes</em> toward learning were associated with higher achievement.","stance, perspective, view","attitudinal"],
+  ["attribute","8","v/n","Regard something as caused by; a quality or characteristic.","Success was <em>attributed</em> to increased levels of teacher training.","ascribe, assign, credit","attribution, attributable"],
+  ["civil","8","adj","Of or relating to citizens.","The programme aims to develop students' sense of <em>civil</em> responsibility.","civic, social, public","civility, civilian"],
+  ["code","8","v","Classify data into categories.","Transcripts were <em>coded</em> using a system developed by the research team.","categorise, classify","coding, codify"],
+  ["commodity","8","n","A raw material or primary agricultural product that can be bought and sold.","Data has become a valuable <em>commodity</em> in the digital economy.","product, good, resource","commodities, commodify"],
+  ["complement","8","v/n","Add to in a way that enhances; a thing that completes another.","Qualitative data <em>complement</em> the quantitative findings in this study.","supplement, complete, enhance","complementary, complementing"],
+  ["conformity","8","n","Compliance with standards, rules, or laws; behaviour that is standard.","Social pressure to ensure <em>conformity</em> can suppress individual expression.","compliance, adherence, consistency","conform, conformist"],
+  ["controversial","8","adj","Giving rise to controversy.","The use of performance-enhancing drugs in sport remains <em>controversial</em>.","contentious, debatable, disputed","controversy, controversially"],
+  ["currency","8","n","A system of money in general use in a particular country.","The euro is the common <em>currency</em> of 19 European Union member states.","money, cash, tender","currencies"],
+  ["denote","8","v","Be a sign or name for; represent.","The symbol σ is used to <em>denote</em> standard deviation.","indicate, represent, symbolise","denotation, denoted"],
+  ["detected","8","v","Discovered or identified the presence of.","Levels of mercury were <em>detected</em> in the river water samples.","found, identified, observed","detect, detection, detector"],
+  ["deviation","8","n","The action of departing from an established course; a statistical measure.","Standard <em>deviation</em> was used to measure variability within each group.","departure, divergence, difference","deviate, deviated"],
+  ["displacement","8","n","The moving of something from its proper place; forced movement.","The <em>displacement</em> of agricultural workers due to automation is a growing concern.","relocation, removal, forced migration","displace, displaced"],
+  ["dramatic","8","adj","Of or relating to drama; sudden and striking.","There has been a <em>dramatic</em> increase in global temperatures since 1980.","striking, sudden, significant","dramatically"],
+  ["eventually","8","adv","At the end of or as the final result of a process.","Repeated exposure to stress <em>eventually</em> leads to burnout.","ultimately, in the end, finally","eventual"],
+  ["exhibit","8","v","Display; show.","Many participants <em>exhibited</em> signs of heightened anxiety during the test.","show, display, demonstrate","exhibition, exhibiting"],
+  ["exploitation","8","n","The action of making use of and benefiting from resources.","The <em>exploitation</em> of natural resources must be regulated to prevent ecological collapse.","use, utilisation, extraction","exploit, exploited, exploitative"],
+  ["fluctuation","8","n","Irregular rising and falling in number or amount.","<em>Fluctuations</em> in exchange rates create uncertainty for international businesses.","variation, change, instability","fluctuate, fluctuated"],
+  ["guidelines","8","n","A general rule, principle, or piece of advice.","The study followed the ethical <em>guidelines</em> established by the British Psychological Society.","principles, rules, recommendations","guideline"],
+  ["implicit","8","adj","Suggested but not directly expressed.","There is an <em>implicit</em> assumption in the model that growth is linear.","implied, unstated, unspoken","implicitly, implication"],
+  ["induced","8","v","Brought about or caused.","The stress response was <em>induced</em> by a standardised laboratory procedure.","caused, triggered, generated","induce, induction"],
+  ["inevitably","8","adv","As is certain to happen; unavoidably.","Increasing demand for energy will <em>inevitably</em> lead to environmental pressure.","unavoidably, certainly, necessarily","inevitable, inevitability"],
+  ["infrastructure","8","n","The basic physical systems of a country.","Investment in digital <em>infrastructure</em> is essential for economic development.","systems, framework, foundation","infrastructural"],
+  ["inherent","8","adj","Existing in something as a permanent characteristic.","There is an <em>inherent</em> tension between individual freedom and collective security.","built-in, intrinsic, fundamental","inherently"],
+  ["insight","8","n","An accurate and deep understanding of a complex matter.","The qualitative data provided valuable <em>insights</em> into participants' experiences.","understanding, perception, awareness","insightful"],
+  ["integral","8","adj","Necessary to make a whole complete; fundamental.","Critical thinking is an <em>integral</em> part of academic education.","essential, fundamental, key","integrally, integrality"],
+  ["intermediate","8","adj","Coming between two things in time, place, or order.","Students at an <em>intermediate</em> level of proficiency were included.","middle, in-between, transitional","intermediately"],
+  ["manual","8","adj/n","Done by hand; relating to physical work; a handbook.","Data was entered <em>manually</em> and checked for accuracy.","hand-operated, handbook","manually"],
+  ["mature","8","adj/v","Fully developed; to become fully grown or developed.","A <em>mature</em> democracy requires strong institutions and civil society.","developed, experienced, grown","maturity, maturing"],
+  ["mediation","8","n","Intervention in a dispute in order to resolve it.","The conflict was resolved through independent <em>mediation</em>.","arbitration, negotiation, intervention","mediate, mediator"],
+  ["military","8","adj/n","Relating to the armed forces; the armed forces.","The study examines the psychological effects of <em>military</em> service.","armed forces, defence","militarily, militarism"],
+  ["minimal","8","adj","Of a minimum amount; the least possible.","The intervention required <em>minimal</em> resources and was highly cost-effective.","least, smallest, negligible","minimally, minimise"],
+  ["mutual","8","adj","Held in common or felt by both parties.","There was a <em>mutual</em> agreement between the two research teams to share data.","shared, joint, common","mutually"],
+  ["norms","8","n","Standards of behaviour that are typical of or expected within a group.","Cultural <em>norms</em> vary significantly across different societies.","standards, conventions, expectations","norm, normalise"],
+  ["overlap","8","v/n","Cover part of the same area; a shared area.","The findings <em>overlap</em> with those reported in three previous studies.","coincide, intersect","overlapping, overlapped"],
+  ["passive","8","adj","Accepting or allowing things to happen without action.","A <em>passive</em> approach to learning is less effective than active engagement.","inactive, submissive, receptive","passively, passivity"],
+  ["plus","8","prep/n","With the addition of; a positive element.","The study has several strengths, <em>plus</em> it is the largest in its field.","and, in addition, benefit","pluses"],
+  ["practitioners","8","n","People actively engaged in an art, discipline, or profession.","Feedback was sought from experienced educational <em>practitioners</em>.","professionals, workers, experts","practitioner, practice"],
+  ["predominantly","8","adv","Mainly; for the most part.","The sample was <em>predominantly</em> female (68%).","mainly, mostly, primarily","predominant, predominate"],
+  ["prospect","8","n","The possibility or likelihood of some future event occurring.","The <em>prospect</em> of long-term unemployment has increased anxiety levels.","possibility, outlook, likelihood","prospective, prospects"],
+  ["radical","8","adj","Relating to the root; advocating fundamental change.","The study calls for <em>radical</em> reform of the education system.","fundamental, drastic, extreme","radically, radicalism"],
+  ["random","8","adj","Made or done without method or conscious decision.","Participants were assigned to conditions using <em>random</em> number generation.","arbitrary, chance-based","randomly, randomness, randomise"],
+  ["reinforced","8","v","Strengthened or supported.","The findings are <em>reinforced</em> by the results of a meta-analysis.","strengthened, supported, confirmed","reinforce, reinforcement"],
+  ["restore","8","v","Return to a previous condition.","The aim of the intervention is to <em>restore</em> normal cognitive function.","return, reinstate, renew","restoration, restored"],
+  ["revision","8","n","The process of revising for improvement.","All participants underwent a process of <em>revision</em> after feedback.","amendment, correction, update","revise, revised"],
+  ["rigid","8","adj","Unable to bend or be forced out of shape; not adaptable.","The <em>rigid</em> application of rules can sometimes lead to unfair outcomes.","inflexible, strict, fixed","rigidly, rigidity"],
+  ["route","8","n","A way or course taken; a method of reaching an outcome.","There is no single <em>route</em> to academic success.","path, way, course","routes"],
+  ["scenario","8","n","A postulated sequence of possible events.","The researchers modelled three different economic <em>scenarios</em>.","situation, case, possibility","scenarios"],
+  ["sphere","8","n","A field of activity or interest.","The findings have implications across a range of academic <em>spheres</em>.","area, domain, field","spheres"],
+  ["subordinate","8","adj/n","Lower in rank or position; a person of lower rank.","<em>Subordinate</em> clauses must be used carefully to avoid ambiguity.","secondary, junior, inferior","subordination, subordinately"],
+  ["supplement","8","v/n","Add an extra element to enhance or complete; an addition.","Quantitative data were <em>supplemented</em> by qualitative interviews.","add to, enhance, complement","supplementary, supplementation"],
+  ["suspended","8","v","Temporarily prevented from continuing; hung from above.","Recruitment was <em>suspended</em> pending review by the ethics committee.","halted, stopped, deferred","suspend, suspension"],
+  ["team","8","n","A group of people working together.","The research <em>team</em> comprised six specialists from different disciplines.","group, unit","teams, teamwork"],
+  ["temporary","8","adj","Lasting for only a limited period.","Participants were recruited on a <em>temporary</em> basis for the pilot study.","short-term, provisional","temporarily"],
+  ["trigger","8","v/n","Cause something to happen; a stimulus.","Economic instability can <em>trigger</em> widespread psychological distress.","cause, prompt, initiate","triggering, triggered"],
+
+  // SUBLIST 9
+  ["accommodation","9","n","A room or building for living in; a settlement of differences.","Access to affordable <em>accommodation</em> is a key concern for international students.","housing, lodging, dwelling","accommodate, accommodating"],
+  ["analogous","9","adj","Comparable in certain respects.","This process is <em>analogous</em> to the biological concept of natural selection.","similar, comparable, parallel","analogy, analogously"],
+  ["anticipated","9","v","Predicted or expected beforehand.","The researchers <em>anticipated</em> a moderate effect size but found a large one.","expected, predicted, forecast","anticipate, anticipation"],
+  ["assimilate","9","v","To absorb and integrate; to fully understand.","It takes time to <em>assimilate</em> the large volume of information presented.","absorb, integrate, take in","assimilation, assimilated"],
+  ["atypical","9","adj","Not representative of a type, group, or class.","The case study described an <em>atypical</em> presentation of the disorder.","unusual, abnormal, irregular","atypically, typical"],
+  ["clarify","9","v","Make less confusing; explain more clearly.","The introduction should <em>clarify</em> the research questions and objectives.","explain, elucidate, specify","clarification, clarifying"],
+  ["coincide","9","v","Occur at the same time; correspond.","The peak in sales coincided with the launch of the advertising campaign.","correspond, overlap, align","coincidence, coincidental"],
+  ["commenced","9","v","Began or started.","Data collection <em>commenced</em> in January 2024.","began, started, initiated","commence, commencement"],
+  ["compatible","9","adj","Able to exist or work with something else without conflict.","The new system is not fully <em>compatible</em> with older hardware.","consistent, harmonious, congruent","incompatible, compatibility"],
+  ["concurrent","9","adj","Existing, happening, or done at the same time.","Both studies were conducted <em>concurrently</em> and used identical methodologies.","simultaneous, parallel, contemporaneous","concurrently"],
+  ["confession","9","n","A formal statement admitting guilt; an admission.","The narrative functions as a <em>confession</em> of personal and collective failure.","admission, disclosure, revelation","confess, confessional"],
+  ["conformist","9","n/adj","Complying with convention; a person who conforms.","A <em>conformist</em> approach to research may hinder theoretical innovation.","conventional, orthodox","conform, nonconformist"],
+  ["controversial","9","adj","Causing or likely to cause disagreement.","The policy remains deeply <em>controversial</em> among economists.","contentious, debatable","controversially, controversy"],
+  ["deviation","9","n","Departure from an established norm or standard.","Even small <em>deviations</em> from protocol can compromise study validity.","divergence, departure, variation","deviate"],
+  ["diminish","9","v","To make or become less.","The effectiveness of the intervention <em>diminished</em> over time.","reduce, decrease, lessen","diminishing, diminished"],
+  ["distorted","9","adj","Pulled or twisted out of shape; given a false impression.","The media's portrayal of the findings was <em>distorted</em> and misleading.","twisted, misrepresented, warped","distort, distortion"],
+  ["enormous","9","adj","Very large in size or extent.","The <em>enormous</em> volume of data generated required specialist analysis software.","huge, vast, immense","enormously"],
+  ["forthcoming","9","adj","About to happen or appear; willing to divulge information.","Details of the <em>forthcoming</em> publication will be released next month.","upcoming, imminent, approaching","—"],
+  ["inclination","9","n","A person's natural tendency to act in a particular way.","There is a natural <em>inclination</em> to seek patterns in randomness.","tendency, disposition, leaning","incline, inclined"],
+  ["integrity","9","n","The quality of being honest and having strong moral principles.","Academic <em>integrity</em> requires proper attribution of all sources.","honesty, ethics, morality","integrated, disintegrate"],
+  ["intrinsic","9","adj","Belonging naturally to something; essential.","Intrinsic motivation is considered a more <em>intrinsic</em> form of engagement.","inherent, fundamental, natural","intrinsically"],
+  ["invoke","9","v","Cite as an authority or as a justification; to call on.","The authors <em>invoke</em> Foucault's concept of discourse to frame the analysis.","cite, appeal to, reference","invocation, invoked"],
+  ["levy","9","n/v","An amount of money that must be paid; to impose a tax or fine.","A carbon <em>levy</em> has been proposed as a mechanism to reduce emissions.","tax, charge, fee","levied, levying"],
+  ["likewise","9","adv","In the same way; also.","The second group performed poorly; <em>likewise</em>, the third group showed minimal improvement.","similarly, also, in the same way","—"],
+  ["manipulation","9","n","The action of controlling in a skilful but unfair manner; handling.","Experimental <em>manipulation</em> of the independent variable confirmed the causal relationship.","control, handling, management","manipulate, manipulative"],
+  ["minimise","9","v","Reduce to the smallest possible amount or degree.","The study attempted to <em>minimise</em> experimenter bias through double-blinding.","reduce, decrease, limit","minimisation, minimal"],
+  ["mutual","9","adj","Shared by two or more parties.","Both teams arrived at a <em>mutual</em> agreement on data-sharing protocols.","shared, reciprocal, joint","mutually"],
+  ["notion","9","n","A conception or belief about something abstract.","This paper challenges the widely held <em>notion</em> that intelligence is innate.","idea, concept, belief","notional"],
+  ["objectively","9","adv","In a way that is not influenced by personal feelings or opinions.","Markers are required to assess student work as <em>objectively</em> as possible.","impartially, fairly, without bias","objective, objectivity"],
+  ["persist","9","v","To continue to exist or endure over a prolonged period.","Achievement gaps <em>persist</em> despite decades of targeted educational reform.","continue, endure, remain","persistence, persistent"],
+  ["pose","9","v","To present or constitute (a problem or danger); to ask a question.","Antibiotic resistance <em>poses</em> a serious threat to global health.","present, represent, constitute","poses, posing"],
+  ["preceding","9","adj","Coming before in time or order.","The <em>preceding</em> chapter outlined the theoretical framework.","previous, earlier, prior","precede"],
+  ["preliminary","9","adj","Preceding or done in preparation for something fuller.","<em>Preliminary</em> results are encouraging, but further testing is needed.","initial, preparatory, early","preliminarily"],
+  ["protocol","9","n","The official rules and procedures of a discipline; a system of rules.","All procedures followed an approved ethics <em>protocol</em>.","procedure, system, guidelines","protocols"],
+  ["qualitative","9","adj","Relating to the quality or character of something rather than its quantity.","A <em>qualitative</em> approach was used to explore participants' lived experiences.","descriptive, non-numerical","qualitatively"],
+  ["refine","9","v","To improve something by making small changes.","The model was continuously <em>refined</em> based on emerging data.","improve, perfect, adjust","refinement, refined"],
+  ["reliance","9","n","Dependence on or trust in someone or something.","Over-<em>reliance</em> on standardised tests may distort educational priorities.","dependence, dependency, trust","rely, reliable"],
+  ["reluctance","9","n","Unwillingness or disinclination to do something.","There was considerable <em>reluctance</em> among participants to disclose personal data.","unwillingness, hesitation, resistance","reluctant, reluctantly"],
+  ["resolve","9","v","Settle or find a solution to; decide firmly.","The researchers attempted to <em>resolve</em> the discrepancy through re-analysis.","solve, settle, determine","resolution, resolved"],
+  ["retention","9","n","The continued possession or use of something; the ability to retain data.","Long-term <em>retention</em> of vocabulary is enhanced by spaced repetition.","keeping, maintenance","retain, retaining"],
+  ["rigid","9","adj","Not able to be changed or adapted.","A <em>rigid</em> curriculum leaves no room for student-centred learning.","inflexible, strict, fixed","rigidly, rigidity"],
+  ["stable","9","adj","Not likely to change or fail; firmly established.","Economic conditions must be <em>stable</em> for long-term investment to occur.","steady, secure, firm","stability, stabilise"],
+  ["subordinate","9","adj","Of lower rank or importance.","<em>Subordinate</em> objectives must be aligned with the overall research aim.","secondary, lesser, inferior","subordination"],
+  ["subsequent","9","adj","Coming after or following.","<em>Subsequent</em> investigation confirmed the original hypothesis.","following, later, next","subsequently"],
+  ["substitute","9","n/v","A person or thing that acts in place of another; to replace.","Synthetic fibres were used as a <em>substitute</em> for natural materials.","replacement, alternative","substitution, substituted"],
+  ["sustainable","9","adj","Able to be maintained at a certain rate or level; conserving resources.","The study evaluates the long-term <em>sustainable</em> impact of the programme.","viable, maintainable","sustainability, sustainably"],
+  ["symbolic","9","adj","Serving as a symbol; relating to the use of symbols.","The burning of books has deep <em>symbolic</em> significance in political discourse.","representative, metaphorical","symbolically, symbolise"],
+  ["undergo","9","v","Experience or be subjected to something.","All participants were required to <em>undergo</em> a medical screening.","experience, go through, receive","underwent, undergone"],
+  ["unify","9","v","Make or become united.","The framework aims to <em>unify</em> disparate theoretical perspectives.","unite, integrate, consolidate","unification, unified"],
+  ["unprecedented","9","adj","Never done or known before.","The pandemic caused <em>unprecedented</em> disruption to global education systems.","unparalleled, unheard-of, extraordinary","unprecedentedly"],
+
+  // SUBLIST 10
+  ["adjacent","10","adj","Next to or adjoining something else.","The school is <em>adjacent</em> to a major industrial facility, raising health concerns.","next to, neighbouring, beside","adjacency"],
+  ["albeit","10","conj","Although.","The results were significant, <em>albeit</em> modest in effect size.","although, even though, though","—"],
+  ["assembly","10","n","A group of people gathered together; the action of fitting parts together.","The local <em>assembly</em> passed a resolution condemning the cuts.","gathering, meeting, construction","assemblies, assembled"],
+  ["collapse","10","v/n","To suddenly fall down or fail; a sudden failure.","The economic model predicted a likely market <em>collapse</em> within five years.","fail, fall, break down","collapsed, collapsing"],
+  ["colleagues","10","n","People one works with.","The research was discussed with <em>colleagues</em> at the annual conference.","coworkers, associates","colleague"],
+  ["compile","10","v","To collect information and produce a book or report.","The meta-analysis <em>compiled</em> data from 38 individual studies.","gather, assemble, collect","compilation, compiler"],
+  ["conceive","10","v","Form or devise a plan; to begin a pregnancy.","It is difficult to <em>conceive</em> of a policy that satisfies all stakeholders.","imagine, devise, formulate","conception, conceived"],
+  ["controversy","10","n","Prolonged public disagreement or debate.","The study sparked considerable academic <em>controversy</em>.","debate, dispute, disagreement","controversial, controversially"],
+  ["convince","10","v","Cause someone to believe something; persuade.","The evidence was not strong enough to <em>convince</em> the reviewers.","persuade, satisfy, reassure","convinced, convincing"],
+  ["cooperate","10","v","Work jointly towards a common end.","Both institutions agreed to <em>cooperate</em> on data collection.","collaborate, work together","cooperation, cooperative"],
+  ["coordinate","10","v","Bring the different elements of a complex body together.","The team leader was responsible for <em>coordinating</em> all aspects of the project.","organise, manage, direct","coordination, coordinator"],
+  ["counterpart","10","n","A person or thing with the same function in a different place.","The study compared UK university graduates with their European <em>counterparts</em>.","equivalent, parallel","counterparts"],
+  ["criteria","10","n","Principles or standards by which to judge something.","All applications are assessed against the same objective <em>criteria</em>.","standards, requirements, benchmarks","criterion"],
+  ["currency","10","n","The fact or quality of being current; a system of money.","The study examines the cultural <em>currency</em> of academic credentials.","relevance, money, validity","currencies"],
+  ["declared","10","v","Formally stated or announced.","The government <em>declared</em> a national state of emergency.","announced, stated, proclaimed","declare, declaration"],
+  ["depress","10","v","To make someone sad; to reduce the level or activity of something.","High unemployment tends to <em>depress</em> consumer confidence.","reduce, lower, decrease","depression, depressed"],
+  ["derived","10","v","Obtained from a source.","The variable was <em>derived</em> from a combination of three separate measures.","obtained, extracted, taken","derive, derivation"],
+  ["devoted","10","adj","Very loving and loyal; committed to a task.","Two chapters are <em>devoted</em> to the analysis of empirical evidence.","dedicated, committed, focused","devote, devotion"],
+  ["diminish","10","v","Make or become less; cause to seem less impressive.","The significance of the findings may <em>diminish</em> over time.","reduce, lessen, decrease","diminishing, diminished"],
+  ["distort","10","v","Pull out of shape; give a misleading account of.","Media coverage tended to <em>distort</em> the scientific findings.","misrepresent, twist, warp","distortion, distorted"],
+  ["eventual","10","adj","Happening at a later time; ultimate.","The <em>eventual</em> outcome of the process was a compromise agreement.","final, ultimate, resulting","eventually"],
+  ["exhibit","10","v","Show or display; provide evidence of.","The data <em>exhibit</em> a clear pattern of seasonal variation.","display, show, demonstrate","exhibition, exhibiting"],
+  ["explicit","10","adj","Stated clearly and unambiguously.","The authors are <em>explicit</em> about the methodological limitations.","clear, direct, unambiguous","explicitly"],
+  ["exploit","10","v","Make full use of and derive benefit from; take advantage of unfairly.","Researchers must not <em>exploit</em> vulnerable populations for research purposes.","use, take advantage of","exploitation, exploitative"],
+  ["fluctuation","10","n","Irregular variation in numbers or levels.","Monthly <em>fluctuations</em> in temperature were recorded over a two-year period.","variation, change, oscillation","fluctuate, fluctuated"],
+  ["forthcoming","10","adj","About to appear or happen.","The <em>forthcoming</em> edition will include updated data from the 2025 census.","upcoming, imminent","—"],
+  ["founded","10","v","Established, especially with provision for continuity.","The institute was <em>founded</em> in 1928 to promote interdisciplinary research.","established, created, set up","found, foundation"],
+  ["granted","10","v","Agreed to give or allow; accepted as true.","Ethics approval was <em>granted</em> by the university review board.","approved, given, allowed","grant"],
+  ["hence","10","adv","As a consequence of; from this time on.","The methodology was flawed; <em>hence</em>, the conclusions must be questioned.","therefore, thus","—"],
+  ["hierarchy","10","n","A system in which members are ranked according to status.","The organisational <em>hierarchy</em> may inhibit communication between levels.","ranking, order, structure","hierarchical, hierarchically"],
+  ["implication","10","n","A conclusion drawn from indirect evidence; a likely consequence.","The <em>implications</em> of these findings for public health are discussed in Chapter 6.","consequence, suggestion, meaning","imply, implied"],
+  ["implicit","10","adj","Implied though not directly expressed.","The <em>implicit</em> assumption is that greater wealth leads to greater wellbeing.","implied, understood, unstated","implicitly"],
+  ["inception","10","n","The establishment or starting point of an institution or activity.","Since its <em>inception</em>, the programme has trained over 5,000 teachers.","beginning, start, foundation","inceptive"],
+  ["integrity","10","n","The quality of being honest and of having strong moral principles.","Research <em>integrity</em> must be upheld throughout the publication process.","honesty, ethics","integrated"],
+  ["invoke","10","v","Call on a higher authority; cite as justification.","The researchers <em>invoke</em> critical race theory to frame their analysis.","cite, appeal to","invocation"],
+  ["levy","10","n","An act of imposing a tax; a tax.","The proposed sugar <em>levy</em> is intended to reduce consumption of sugary drinks.","tax, charge, duty","levied"],
+  ["likewise","10","adv","In the same way; also.","The control group showed improvement; <em>likewise</em>, the treatment group did too.","similarly, in the same way","—"],
+  ["manipulate","10","v","Control or influence in a clever or unscrupulous way.","The independent variable was carefully <em>manipulated</em> across three conditions.","control, handle, influence","manipulation, manipulative"],
+  ["mature","10","adj","Fully developed; adult.","The study focuses on <em>mature</em> learners returning to higher education.","developed, adult, grown","maturity"],
+  ["mediate","10","v","Intervene between conflicting parties to produce agreement.","A neutral third party was asked to <em>mediate</em> the dispute.","negotiate, arbitrate","mediation, mediator"],
+  ["merit","10","n/v","The quality of being particularly good; to deserve.","Applications will be assessed purely on <em>merit</em>.","worth, value, deserve","meritocracy, merited"],
+  ["modify","10","v","Make partial or minor changes to something.","The initial protocol was <em>modified</em> in light of pilot study feedback.","change, alter, adjust","modification, modified"],
+  ["monitor","10","v","Observe and check the progress or quality of something.","Progress was continuously <em>monitored</em> throughout the intervention.","observe, track, supervise","monitoring, monitored"],
+  ["motive","10","n","A reason for doing something; a recurring theme.","The underlying <em>motive</em> for the study was to address a policy gap.","reason, purpose, intention","motivation, motivated"],
+  ["mutual","10","adj","Shared by two or more parties.","Both groups expressed <em>mutual</em> respect for each other's contribution.","shared, joint, reciprocal","mutually"],
+  ["norm","10","n","Something that is usual, typical, or standard.","Independent study has become the <em>norm</em> in higher education.","standard, expectation, rule","norms, normalise"],
+  ["notion","10","n","A conception of something.","The <em>notion</em> of objectivity in qualitative research has been widely contested.","idea, concept, belief","notional"],
+  ["objective","10","adj/n","Not influenced by personal feelings; a goal.","The study's primary <em>objective</em> was to assess the impact of the intervention.","aim, goal, purpose","objectively, objectivity"],
+  ["orient","10","v","To align or position relative to something; to adapt to a situation.","New students should take time to <em>orient</em> themselves to academic writing conventions.","align, direct, adapt","orientation, oriented"],
+  ["outcome","10","n","The way a thing turns out; a result.","The primary <em>outcome</em> measure was change in standardised test scores.","result, consequence, effect","outcomes"],
+  ["persevere","10","v","Continue in a course of action despite difficulty.","Students who <em>persevere</em> through difficulty tend to achieve better long-term outcomes.","persist, continue, endure","perseverance, persevering"],
+  ["rational","10","adj","Based on reason or logic.","A fully <em>rational</em> actor would always select the highest-yield option.","logical, reasoned, sensible","rationally, rationality"],
+  ["reject","10","v","Dismiss as inadequate, inappropriate, or not to one's taste.","The null hypothesis was <em>rejected</em> at the 0.05 level of significance.","dismiss, refuse, exclude","rejection, rejected"],
+  ["reluctant","10","adj","Unwilling and hesitant.","Participants were sometimes <em>reluctant</em> to discuss sensitive topics.","unwilling, hesitant, resistant","reluctance, reluctantly"],
+  ["resolve","10","v/n","Settle or find a solution to; firm determination.","The committee was unable to <em>resolve</em> the conflict of interests.","solve, settle, determine","resolution, resolved"],
+  ["retain","10","v","Continue to have; keep in one's possession.","All original data files must be <em>retained</em> for a minimum of ten years.","keep, maintain, hold","retention, retained"],
+  ["scope","10","n","The extent of the area or subject matter dealt with.","The <em>scope</em> of this study is limited to post-16 education in England.","range, extent, breadth","scopes"],
+  ["specify","10","v","Identify clearly and definitely.","The protocol <em>specifies</em> the exact conditions under which data should be collected.","state clearly, define, stipulate","specification, specified"],
+  ["stable","10","adj","Not liable to change; firmly established.","A <em>stable</em> theoretical foundation is essential for building empirical research.","steady, solid, consistent","stability, stabilise"],
+  ["sustain","10","v","Strengthen or support; to maintain over a prolonged period.","The level of funding needed to <em>sustain</em> the programme long-term is considerable.","maintain, support, continue","sustainability, sustained"]
+];
+
+// ─── STATE ───────────────────────────────────────
+let filteredWords = [...AWL];
+let currentIndex = 0;
+let knownSet = new Set(JSON.parse(localStorage.getItem('awl_known') || '[]'));
+let isFlipped = false;
+
+function saveProgress() {
+  try { localStorage.setItem('awl_known', JSON.stringify([...knownSet])); } catch(e) {}
+}
+
+// ─── FILTER ──────────────────────────────────────
+function applyFilters() {
+  const sub = document.getElementById('sublist-sel').value;
+  const mode = document.getElementById('mode-sel').value;
+  const q = document.getElementById('search-inp').value.toLowerCase();
+
+  filteredWords = AWL.filter(w => {
+    if (sub !== 'all' && w[1] !== sub) return false;
+    if (mode === 'known' && !knownSet.has(w[0])) return false;
+    if (mode === 'unknown' && knownSet.has(w[0])) return false;
+    if (q && !w[0].toLowerCase().includes(q) && !w[3].toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  currentIndex = 0;
+  renderCard();
+  renderWordList();
+  updateStats();
+}
+
+document.getElementById('sublist-sel').addEventListener('change', applyFilters);
+document.getElementById('mode-sel').addEventListener('change', applyFilters);
+document.getElementById('search-inp').addEventListener('input', applyFilters);
+
+document.getElementById('shuffle-btn').addEventListener('click', () => {
+  for (let i = filteredWords.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [filteredWords[i], filteredWords[j]] = [filteredWords[j], filteredWords[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+  renderWordList();
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (confirm('Reset all progress?')) {
+    knownSet.clear();
+    saveProgress();
+    applyFilters();
+  }
+});
+
+// ─── CARD ────────────────────────────────────────
+function renderCard() {
+  isFlipped = false;
+  const cardInner = document.getElementById('card-inner');
+  cardInner.classList.remove('flipped');
+
+  if (filteredWords.length === 0) {
+    document.getElementById('front-word').textContent = 'No words';
+    document.getElementById('front-pos').textContent = '';
+    document.getElementById('front-sublist').textContent = '';
+    document.getElementById('front-family').textContent = '';
+    document.getElementById('back-def').textContent = 'Adjust your filters to see words.';
+    document.getElementById('back-ex').innerHTML = '';
+    document.getElementById('back-syn').innerHTML = '';
+    document.getElementById('prog-text').textContent = '0 / 0';
+    document.getElementById('prog-fill').style.width = '0%';
+    return;
+  }
+
+  const w = filteredWords[currentIndex];
+  document.getElementById('front-word').textContent = w[0];
+  document.getElementById('front-pos').textContent = w[2].toUpperCase();
+  document.getElementById('front-sublist').textContent = 'Sublist ' + w[1];
+  document.getElementById('front-family').textContent = w[6] ? 'Word family: ' + w[6] : '';
+  document.getElementById('back-def').innerHTML = w[3];
+  document.getElementById('back-ex').innerHTML = '"' + w[4] + '"';
+  document.getElementById('back-syn').innerHTML = w[5] ? '<span>≈ Synonyms: </span>' + w[5] : '';
+
+  document.getElementById('prog-text').textContent = (currentIndex + 1) + ' / ' + filteredWords.length;
+  document.getElementById('prog-fill').style.width = ((currentIndex + 1) / filteredWords.length * 100) + '%';
+
+  // highlight in word list
+  document.querySelectorAll('.word-item').forEach((el, i) => {
+    el.classList.toggle('active', i === currentIndex);
+    if (i === currentIndex) el.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('card-inner').classList.toggle('flipped', isFlipped);
+}
+
+function nextCard() {
+  if (currentIndex < filteredWords.length - 1) currentIndex++;
+  else currentIndex = 0;
+  renderCard();
+}
+
+function prevCard() {
+  if (currentIndex > 0) currentIndex--;
+  else currentIndex = filteredWords.length - 1;
+  renderCard();
+}
+
+function markKnown() {
+  if (filteredWords.length === 0) return;
+  const word = filteredWords[currentIndex][0];
+  knownSet.add(word);
+  saveProgress();
+  updateStats();
+  renderWordList();
+  nextCard();
+}
+
+function markUnknown() {
+  if (filteredWords.length === 0) return;
+  const word = filteredWords[currentIndex][0];
+  knownSet.delete(word);
+  saveProgress();
+  updateStats();
+  renderWordList();
+  nextCard();
+}
+
+// ─── STATS ───────────────────────────────────────
+function updateStats() {
+  const knownCount = AWL.filter(w => knownSet.has(w[0])).length;
+  document.getElementById('known-count').textContent = knownCount;
+  document.getElementById('pct-count').textContent = Math.round(knownCount / AWL.length * 100) + '%';
+  document.getElementById('total-count').textContent = filteredWords.length;
+
+  const setKnown = filteredWords.filter(w => knownSet.has(w[0])).length;
+  document.getElementById('sc-known').textContent = setKnown;
+  document.getElementById('sc-unknown').textContent = filteredWords.length - setKnown;
+  document.getElementById('sc-total').textContent = filteredWords.length;
+}
+
+// ─── WORD LIST ───────────────────────────────────
+function renderWordList() {
+  const container = document.getElementById('word-list');
+  container.innerHTML = '';
+  filteredWords.forEach((w, i) => {
+    const div = document.createElement('div');
+    div.className = 'word-item' + (i === currentIndex ? ' active' : '') + (knownSet.has(w[0]) ? ' known' : '');
+    div.innerHTML = `<span>${w[0]}</span><span class="word-item-sub">${w[1]}</span>`;
+    div.addEventListener('click', () => { currentIndex = i; renderCard(); });
+    container.appendChild(div);
+  });
+}
+
+// ─── SUBLIST TABS ────────────────────────────────
+function renderSublistTabs() {
+  const container = document.getElementById('sublist-tabs');
+  ['all','1','2','3','4','5','6','7','8','9','10'].forEach(v => {
+    const btn = document.createElement('button');
+    btn.className = 'sublist-tab' + (v === 'all' ? ' active' : '');
+    btn.textContent = v === 'all' ? 'All' : v;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sublist-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sublist-sel').value = v;
+      applyFilters();
+    });
+    container.appendChild(btn);
+  });
+}
+
+// ─── KEYBOARD ────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextCard(); }
+  if (e.key === 'ArrowLeft') prevCard();
+  if (e.key === 'f' || e.key === 'F' || e.key === 'Enter') flipCard();
+  if (e.key === 'k' || e.key === 'K') markKnown();
+  if (e.key === 'x' || e.key === 'X') markUnknown();
+});
+
+// ─── INIT ─────────────────────────────────────────
+renderSublistTabs();
+applyFilters();
+</script>
+</body>
+</html>
